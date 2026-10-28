@@ -1,0 +1,419 @@
+/* CivicFix Components Styles (css/components.css) */
+
+/* 1. BUTTONS (Action Verbs, Flat Offset Shadows) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: 10px 20px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-card);
+  border: var(--border-ink);
+  cursor: pointer;
+  background-color: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-flat);
+  transition: transform var(--transition-quick), box-shadow var(--transition-quick), background-color var(--transition-quick);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-flat-hover);
+  color: var(--color-ink);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-flat-pressed);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--color-paper);
+}
+
+.btn-outline {
+  background-color: transparent;
+  box-shadow: none;
+}
+.btn-outline:hover {
+  background-color: #F4EFE6;
+  box-shadow: var(--shadow-flat-sm);
+}
+
+.btn-lg {
+  padding: 14px 28px;
+  font-size: 1.1rem;
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow-flat-sm);
+}
+
+.btn-sm:hover {
+  box-shadow: var(--shadow-flat);
+}
+
+/* 2. CARDS */
+.card {
+  background-color: var(--color-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-flat);
+  position: relative;
+  transition: transform var(--transition-quick), box-shadow var(--transition-quick);
+}
+
+/* Card Spacing: Ensure adjacent cards/sections never stick together */
+.card + .card,
+section.card + section.card,
+.card + section.card,
+section.card + .card {
+  margin-top: var(--space-4);
+}
+
+.card-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-flat-hover);
+}
+
+/* 3. SIGNATURE RUBBER-STAMP STATUS LABELS */
+.stamp {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 2px;
+  border: 2px solid currentColor;
+  transform: rotate(-2deg);
+  line-height: 1.2;
+}
+
+.stamp-reported {
+  color: var(--status-reported);
+  background-color: var(--status-reported-bg);
+}
+
+.stamp-in-progress {
+  color: var(--status-in-progress);
+  background-color: var(--status-in-progress-bg);
+}
+
+.stamp-fixed {
+  color: var(--status-fixed);
+  background-color: var(--status-fixed-bg);
+}
+
+.stamp-overdue {
+  color: var(--status-overdue);
+  background-color: var(--status-overdue-bg);
+}
+
+/* Status Chips (Plain rounded badges for compact lists) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-chip);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.chip::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: currentColor;
+}
+
+.chip-reported {
+  background-color: var(--status-reported-bg);
+  color: var(--status-reported);
+}
+
+.chip-in-progress {
+  background-color: var(--status-in-progress-bg);
+  color: var(--status-in-progress-bg);
+  color: var(--status-in-progress);
+}
+
+.chip-fixed {
+  background-color: var(--status-fixed-bg);
+  color: var(--status-fixed);
+}
+
+.chip-overdue {
+  background-color: var(--status-overdue-bg);
+  color: var(--status-overdue);
+}
+
+/* 4. UPVOTE BUTTON */
+.upvote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background-color: var(--color-paper);
+  border: var(--border-ink);
+  border-radius: var(--radius-card);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: transform var(--transition-quick), background-color var(--transition-quick);
+}
+
+.upvote-btn:hover {
+  background-color: var(--color-accent-subtle);
+  transform: translateY(-1px);
+}
+
+.upvote-btn.active {
+  background-color: var(--color-accent);
+}
+
+.upvote-btn:active .upvote-count {
+  animation: popCount 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes popCount {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* 5. BEFORE / AFTER COMPARISON SLIDER */
+.comparison-slider {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: var(--border-ink);
+  border-radius: var(--radius-image);
+  background-color: var(--color-paper);
+  user-select: none;
+}
+
+.comparison-slider img, .comparison-slider svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.comparison-slider .img-after {
+  z-index: 1;
+}
+
+.comparison-slider .img-before-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  border-right: 3px solid var(--color-accent);
+  box-shadow: 2px 0 6px rgba(0,0,0,0.25);
+}
+
+.comparison-slider .img-before-wrapper img, 
+.comparison-slider .img-before-wrapper svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.comparison-slider input[type="range"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 5;
+  cursor: ew-resize;
+  margin: 0;
+}
+
+.comparison-slider .slider-badge {
+  position: absolute;
+  bottom: 12px;
+  z-index: 3;
+  padding: 4px 8px;
+  background: rgba(29, 35, 39, 0.85);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 2px;
+}
+.comparison-slider .badge-before { left: 12px; }
+.comparison-slider .badge-after { right: 12px; }
+
+.comparison-slider .slider-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
+  background-color: var(--color-accent);
+  border: var(--border-ink);
+  border-radius: 50%;
+  z-index: 4;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-flat-sm);
+}
+
+.comparison-slider .slider-handle::after {
+  content: "⇋";
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--color-ink);
+}
+
+/* 6. FORM CONTROLS */
+.form-group {
+  margin-bottom: var(--space-3);
+  text-align: left;
+}
+
+.form-label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+  color: var(--color-ink);
+}
+
+.form-control,
+.input-text,
+.input-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-ink);
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-input);
+  box-shadow: 2px 2px 0px rgba(0,0,0,0.06);
+  transition: border-color var(--transition-quick), box-shadow var(--transition-quick);
+}
+
+.input-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-control:focus,
+.input-text:focus,
+.input-textarea:focus {
+  outline: none;
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.45);
+}
+
+.form-control.is-invalid,
+.input-text.is-invalid,
+.input-textarea.is-invalid {
+  border-color: var(--status-reported);
+  background-color: var(--status-reported-bg);
+}
+
+.form-feedback {
+  font-size: 0.85rem;
+  margin-top: 4px;
+  color: var(--status-reported);
+}
+
+/* 7. LINE ICONS */
+.icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+.icon-lg { width: 28px; height: 28px; }
+.icon-sm { width: 16px; height: 16px; }
+
+/* 8. TOAST NOTIFICATIONS */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toast {
+  background: var(--color-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-card);
+  padding: 14px 20px;
+  box-shadow: var(--shadow-flat);
+  font-size: 0.95rem;
+  font-weight: 500;
+  max-width: 380px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: slideInRight 0.25s ease;
+}
+
+.toast-error {
+  border-left: 6px solid var(--status-reported);
+}
+
+.toast-success {
+  border-left: 6px solid var(--status-fixed);
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

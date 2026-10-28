@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- Subtle Paper Background Texture -->
+  <rect width="100%" height="100%" fill="#FBF8F3"/>
+  <rect x="15" y="15" width="770" height="470" fill="#FFFFFF" stroke="#1D2327" stroke-width="1.5" rx="4"/>
+  
+  <!-- Header Bar -->
+  <rect x="15" y="15" width="770" height="70" fill="#F4EFE6" stroke="#1D2327" stroke-width="1.5"/>
+  <text x="35" y="55" font-family="'Bricolage Grotesque', sans-serif" font-size="22" font-weight="700" fill="#1D2327">Bolted Heavy Cast Iron Grating</text>
+  
+  <!-- Rubber Stamp Badge -->
+  <g transform="translate(620, 28) rotate(-2)">
+    <rect x="0" y="0" width="135" height="34" fill="none" stroke="#3A7D5C" stroke-width="2.5" rx="2"/>
+    <text x="67" y="24" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800" fill="#3A7D5C" text-anchor="middle" letter-spacing="1">FIXED</text>
+  </g>
+  
+  <!-- Artwork Container -->
+  
+            <rect x="40" y="120" width="720" height="340" fill="#C8BFB3" rx="6"/>
+            <!-- Bike Lane Green Strip -->
+            <rect x="180" y="120" width="440" height="340" fill="#6B9080" opacity="0.4"/>
+            <!-- New Sturdy Cast Iron Grate -->
+            <rect x="290" y="210" width="220" height="180" fill="#3D454B" rx="4"/>
+            <line x1="320" y1="230" x2="320" y2="370" stroke="#1D2327" stroke-width="8"/>
+            <line x1="350" y1="230" x2="350" y2="370" stroke="#1D2327" stroke-width="8"/>
+            <line x1="380" y1="230" x2="380" y2="370" stroke="#1D2327" stroke-width="8"/>
+            <line x1="410" y1="230" x2="410" y2="370" stroke="#1D2327" stroke-width="8"/>
+            <line x1="440" y1="230" x2="440" y2="370" stroke="#1D2327" stroke-width="8"/>
+            <line x1="470" y1="230" x2="470" y2="370" stroke="#1D2327" stroke-width="8"/>
+            <!-- Anchor bolts -->
+            <circle cx="305" cy="225" r="5" fill="#E2DDD5"/>
+            <circle cx="495" cy="225" r="5" fill="#E2DDD5"/>
+            <circle cx="305" cy="375" r="5" fill="#E2DDD5"/>
+            <circle cx="495" cy="375" r="5" fill="#E2DDD5"/>
+        
+  
+  <!-- Footer Caption -->
+  <rect x="15" y="445" width="770" height="40" fill="#FBF8F3" stroke="#E4DED3" stroke-width="1"/>
+  <text x="35" y="470" font-family="'Public Sans', sans-serif" font-size="13" fill="#5B6469">Reinforced drain grate installed flush with asphalt</text>
+  <text x="765" y="470" font-family="'JetBrains Mono', monospace" font-size="12" fill="#88929A" text-anchor="end">CivicFix Photo Record</text>
+</svg>

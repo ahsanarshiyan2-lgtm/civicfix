@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Authority Dashboard – CivicFix</title>
+  <meta name="description" content="Municipal administration panel for reviewing civic issues, updating progress, and handling spam.">
+  <meta property="og:title" content="Authority Dashboard – CivicFix">
+  <meta property="og:description" content="Municipal control panel for triage, crew dispatches, and public resolution tracking.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="bg-paper">
+  <div id="site-header"></div>
+
+  <!-- Non-Admin Gate Screen -->
+  <main id="admin-gate-screen" class="container py-8" style="display:none; text-align:center; min-height:60vh;">
+    <div class="card p-6" style="max-width:540px; margin:40px auto; border:var(--border-thick); box-shadow:var(--shadow-flat);">
+      <div style="font-size:3rem; margin-bottom:16px;">🛑</div>
+      <h1 class="font-heading" style="font-size:1.8rem; margin-bottom:8px;">Admin Access Only</h1>
+      <p class="text-muted" style="margin-bottom:24px; line-height:1.5;">
+        This control center is reserved for municipal triage teams and authorized administrative staff.
+        Please sign in with your administrator account to access issue management.
+      </p>
+      <div style="display:flex; justify-content:center; gap:12px;">
+        <a href="/login.html?redirect=/admin.html" class="btn btn-primary">
+          <svg class="icon icon-sm"><use href="/img/icons.svg#icon-user"></use></svg>
+          Log in as Admin
+        </a>
+        <a href="/" class="btn btn-outline">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Admin Main Dashboard -->
+  <main id="admin-dashboard" class="container py-6" style="display:none;">
+    <!-- Page Header -->
+    <header class="admin-header mb-6">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+        <div>
+          <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:4px;">
+            <span class="chip chip-overdue" style="font-size:11px; font-weight:800; text-transform:uppercase;">Official Panel</span>
+            <span class="mono text-muted" style="font-size:12px;">CivicFix Operations</span>
+          </div>
+          <h1 class="font-heading" style="font-size:2.2rem; margin:0; letter-spacing:-0.02em;">Authority Dashboard</h1>
+          <p class="text-muted" style="margin-top:4px; font-size:1rem;">
+            Triage incoming citizen reports, dispatch repair units, and resolve spam flags.
+          </p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a href="/stats.html" class="btn btn-outline btn-sm">
+            <svg class="icon icon-sm"><use href="/img/icons.svg#icon-check"></use></svg>
+            Public Scoreboard
+          </a>
+          <button id="refresh-admin-btn" class="btn btn-secondary btn-sm" title="Refresh dashboard data">
+            <svg class="icon icon-sm"><use href="/img/icons.svg#icon-clock"></use></svg>
+            Refresh Data
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Summary Metrics Strip -->
+    <section class="admin-metrics-grid mb-6" aria-label="Key Administrative Metrics">
+      <div class="card p-4 metric-card" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm);">
+        <div class="text-muted" style="font-size:0.85rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Total Reports</div>
+        <div class="mono" id="metric-total-issues" style="font-size:2.2rem; font-weight:800; color:var(--color-ink);">--</div>
+        <div class="mt-2" style="font-size:0.8rem; display:flex; gap:6px; flex-wrap:wrap;">
+          <span id="sub-reported" class="chip chip-sm chip-reported">-- rep</span>
+          <span id="sub-progress" class="chip chip-sm chip-in-progress">-- prog</span>
+          <span id="sub-fixed" class="chip chip-sm chip-fixed">-- fix</span>
+        </div>
+      </div>
+
+      <div class="card p-4 metric-card" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm);">
+        <div class="text-muted" style="font-size:0.85rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Resolution Rate</div>
+        <div class="mono" id="metric-fix-rate" style="font-size:2.2rem; font-weight:800; color:var(--status-fixed);">--%</div>
+        <div class="text-muted mt-2" style="font-size:0.8rem;">
+          Avg fix time: <strong id="metric-avg-days">--</strong> days
+        </div>
+      </div>
+
+      <div class="card p-4 metric-card overdue-highlight-card" style="border:2px solid var(--status-overdue); background:var(--status-overdue-bg); box-shadow:var(--shadow-flat-sm);">
+        <div style="font-size:0.85rem; font-weight:800; text-transform:uppercase; color:var(--status-overdue); margin-bottom:4px;">Overdue Reports</div>
+        <div class="mono" id="metric-overdue-count" style="font-size:2.2rem; font-weight:800; color:var(--status-overdue);">--</div>
+        <div style="font-size:0.8rem; color:var(--status-overdue); font-weight:600;">
+          Pending > <span id="overdue-limit-days">7</span> days without resolution
+        </div>
+      </div>
+
+      <div class="card p-4 metric-card" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm);">
+        <div class="text-muted" style="font-size:0.85rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Flagged Spam</div>
+        <div class="mono" id="metric-flagged-count" style="font-size:2.2rem; font-weight:800; color:var(--status-reported);">--</div>
+        <div class="text-muted mt-2" style="font-size:0.8rem;">
+          Citizen-flagged reports awaiting review
+        </div>
+      </div>
+
+      <div class="card p-4 metric-card" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm);">
+        <div class="text-muted" style="font-size:0.85rem; font-weight:700; text-transform:uppercase; margin-bottom:4px;">Citizen Enquiries</div>
+        <div class="mono" id="metric-messages-count" style="font-size:2.2rem; font-weight:800; color:var(--color-ink);">--</div>
+        <div class="text-muted mt-2" style="font-size:0.8rem;">
+          Messages from the Contact portal
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="admin-tabs mb-4" role="tablist" aria-label="Dashboard sections">
+      <button class="admin-tab-btn active" id="tab-btn-issues" role="tab" aria-selected="true" aria-controls="section-issues">
+        <svg class="icon icon-sm"><use href="/img/icons.svg#icon-list"></use></svg>
+        All Issues (<span id="tab-count-issues">--</span>)
+      </button>
+      <button class="admin-tab-btn" id="tab-btn-flagged" role="tab" aria-selected="false" aria-controls="section-flagged">
+        <svg class="icon icon-sm"><use href="/img/icons.svg#icon-alert"></use></svg>
+        Flagged Spam (<span id="tab-count-flagged">0</span>)
+      </button>
+      <button class="admin-tab-btn" id="tab-btn-messages" role="tab" aria-selected="false" aria-controls="section-messages">
+        <svg class="icon icon-sm"><use href="/img/icons.svg#icon-user"></use></svg>
+        Citizen Inquiries (<span id="tab-count-messages">0</span>)
+      </button>
+    </nav>
+
+    <!-- SECTION 1: ISSUES MANAGEMENT TABLE -->
+    <section id="section-issues" class="admin-tab-content active" role="tabpanel" aria-labelledby="tab-btn-issues">
+      <div class="card p-4 mb-4" style="border:var(--border-ink);">
+        <!-- Filters Bar -->
+        <div class="admin-filter-bar mb-4">
+          <div class="search-box-wrapper" style="flex:1; min-width:240px;">
+            <input type="text" id="admin-search-input" class="input input-sm" placeholder="Search ticket (CF-0001), title, area..." aria-label="Search issues">
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <select id="admin-status-filter" class="input input-sm" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="reported">Reported</option>
+              <option value="in_progress">In Progress</option>
+              <option value="fixed">Fixed</option>
+            </select>
+            <select id="admin-category-filter" class="input input-sm" aria-label="Filter by category">
+              <option value="0">All Categories</option>
+            </select>
+            <label class="checkbox-label" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; cursor:pointer;">
+              <input type="checkbox" id="admin-overdue-checkbox">
+              <span style="color:var(--status-overdue);">⚠️ Overdue only</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Table Responsive Container -->
+        <div class="table-responsive">
+          <table class="admin-table" id="issues-table">
+            <thead>
+              <tr>
+                <th style="width:110px;">Ticket</th>
+                <th>Issue & Location</th>
+                <th style="width:130px;">Category</th>
+                <th style="width:120px;">Status</th>
+                <th style="width:80px; text-align:center;">Votes</th>
+                <th style="width:110px;">Reported</th>
+                <th style="width:160px; text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="issues-table-body">
+              <tr>
+                <td colspan="7" style="text-align:center; padding:32px;" class="text-muted">Loading municipal issues...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Bar -->
+        <div class="admin-pagination-bar mt-4">
+          <div class="text-muted" style="font-size:13px;" id="pagination-info">Showing -- to -- of -- issues</div>
+          <div style="display:flex; gap:8px;">
+            <button id="prev-page-btn" class="btn btn-outline btn-sm" disabled>Previous</button>
+            <button id="next-page-btn" class="btn btn-outline btn-sm" disabled>Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FLAGGED SPAM QUEUE -->
+    <section id="section-flagged" class="admin-tab-content" role="tabpanel" aria-labelledby="tab-btn-flagged" style="display:none;">
+      <div class="card p-4 mb-4" style="border:var(--border-ink);">
+        <div style="background:var(--status-reported-bg); border:1px solid var(--status-reported); border-radius:4px; padding:12px 16px; margin-bottom:16px;">
+          <h2 style="font-size:1.1rem; color:var(--status-reported); margin:0 0 4px 0; font-family:var(--font-heading);">
+            Spam & Moderation Review Queue
+          </h2>
+          <p style="margin:0; font-size:0.85rem; color:var(--color-ink);">
+            The following reports have been flagged by local citizens as spam, duplicate, or inappropriate. Review each case and delete unverified content if necessary.
+          </p>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table" id="flagged-table">
+            <thead>
+              <tr>
+                <th style="width:110px;">Ticket</th>
+                <th>Report Title & Description</th>
+                <th style="width:130px;">Category</th>
+                <th style="width:90px; text-align:center;">Flags</th>
+                <th style="width:110px;">Status</th>
+                <th style="width:140px;">Reporter</th>
+                <th style="width:170px; text-align:right;">Moderation</th>
+              </tr>
+            </thead>
+            <tbody id="flagged-table-body">
+              <tr>
+                <td colspan="7" style="text-align:center; padding:32px;" class="text-muted">Loading flagged issues...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CITIZEN CONTACT INBOX -->
+    <section id="section-messages" class="admin-tab-content" role="tabpanel" aria-labelledby="tab-btn-messages" style="display:none;">
+      <div class="card p-4 mb-4" style="border:var(--border-ink);">
+        <h2 class="font-heading" style="font-size:1.3rem; margin-bottom:16px;">Citizen Contact Inquiries</h2>
+        <div id="messages-container">
+          <p class="text-muted" style="text-align:center; padding:32px;">Loading contact messages...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Status Update Modal -->
+  <div id="status-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal-card card" style="max-width:540px; border:var(--border-thick); box-shadow:var(--shadow-flat);">
+      <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom:var(--border-subtle); padding-bottom:12px; margin-bottom:16px;">
+        <h3 class="font-heading" style="margin:0; font-size:1.3rem;">
+          Update Status: <span class="mono" id="modal-ticket-id">CF-0000</span>
+        </h3>
+        <button id="modal-close-btn" class="btn btn-outline btn-sm" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="status-update-form">
+        <input type="hidden" id="modal-issue-id">
+
+        <div class="form-group mb-3">
+          <label class="form-label font-bold" for="modal-status-select">New Operational Status <span class="text-reported">*</span></label>
+          <select id="modal-status-select" class="input" required>
+            <option value="reported">Reported (Waiting for crew dispatch)</option>
+            <option value="in_progress">In Progress (Maintenance team assigned)</option>
+            <option value="fixed">Fixed (Work complete and verified)</option>
+          </select>
+        </div>
+
+        <div class="form-group mb-3">
+          <label class="form-label font-bold" for="modal-note-input">Official Admin Note <span class="text-reported">*</span></label>
+          <textarea id="modal-note-input" class="input" rows="3" placeholder="Explain the maintenance action taken, crew dispatched, or resolution details..." required></textarea>
+          <div class="text-muted mt-1" style="font-size:12px;">This note will be visible to all citizens on the issue timeline.</div>
+        </div>
+
+        <div id="modal-after-photo-container" class="form-group mb-4" style="display:none; background:var(--status-fixed-bg); border:1px dashed var(--status-fixed); padding:12px; border-radius:4px;">
+          <label class="form-label font-bold" for="modal-photo-input" style="color:var(--status-fixed);">
+            Upload "After" Repair Photo (Recommended for Fixed status)
+          </label>
+          <input type="file" id="modal-photo-input" class="input" accept="image/jpeg,image/png">
+          <div class="text-muted mt-1" style="font-size:12px;">Powers the interactive Before/After comparison slider. Max 5 MB.</div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button type="button" id="modal-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="modal-submit-btn" class="btn btn-primary">
+            Save Status Update
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

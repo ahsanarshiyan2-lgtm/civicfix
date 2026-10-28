@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications &bull; CivicFix Updates</title>
+  <meta name="description" content="Official municipal status updates and progress alerts for problems you reported and upvoted.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CivicFix CSS System -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="notifications-page">
+  <!-- Shared Header injected by js/layout.js -->
+  <header id="site-header"></header>
+
+  <main class="notifications-main container">
+    <div class="notifications-header-row">
+      <div>
+        <h1>Updates &amp; Alerts</h1>
+        <p>Live progress reports for civic problems you reported or voted for.</p>
+      </div>
+      <button type="button" id="mark-all-read-btn" class="btn btn-secondary btn-sm" style="display:none;">
+        Mark all as read
+      </button>
+    </div>
+
+    <!-- Auth Prompt -->
+    <div id="notif-auth-prompt" class="card auth-prompt-card" style="display:none;">
+      <h3>Sign in to view your updates</h3>
+      <p>Log in to receive notifications whenever road crews or repair supervisors update your reports.</p>
+      <a href="/login.html?redirect=/notifications.html" class="btn btn-primary">Sign in</a>
+    </div>
+
+    <!-- Notifications List -->
+    <div id="notifications-container" class="notifications-container" style="display:none;">
+      <div id="notifications-feed" class="notifications-feed">
+        <!-- Notification cards injected via JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="notifications-empty" class="card empty-notif-card" style="display:none;">
+        <div class="empty-icon-circle">
+          <svg class="icon"><use href="/img/icons.svg#icon-alert"></use></svg>
+        </div>
+        <h3>No notifications yet</h3>
+        <p>When the status changes on an issue you reported or upvoted, the official municipal note will appear right here.</p>
+        <a href="/explore.html" class="btn btn-primary btn-sm">Explore issues to follow</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/notifications.js"></script>
+</body>
+</html>

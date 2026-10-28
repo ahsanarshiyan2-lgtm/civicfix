@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404: Digital Pothole Ahead – CivicFix</title>
+  <meta name="description" content="The page you were looking for could not be found on CivicFix. Explore local civic issues or report a new one.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="bg-paper">
+  <div id="site-header"></div>
+
+  <main class="container py-8 text-center" style="min-height:65vh; display:flex; flex-direction:column; justify-content:center; align-items:center;">
+    <div class="card p-8" style="max-width:580px; width:100%; border:var(--border-thick); box-shadow:var(--shadow-flat);">
+      
+      <!-- Pothole Illustration (Inline SVG) -->
+      <div style="margin-bottom:20px;">
+        <svg width="120" height="90" viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:inline-block;">
+          <!-- Asphalt Road Patch -->
+          <ellipse cx="60" cy="55" rx="50" ry="20" fill="#E4DED3" stroke="#1D2327" stroke-width="2"/>
+          <!-- Deep Crater Hole -->
+          <ellipse cx="58" cy="53" rx="34" ry="12" fill="#1D2327"/>
+          <ellipse cx="56" cy="52" rx="26" ry="8" fill="#3D454A"/>
+          <!-- Road warning sign -->
+          <g transform="translate(68, 8)">
+            <rect x="14" y="22" width="4" height="28" fill="#1D2327"/>
+            <polygon points="16,2 32,26 0,26" fill="#FFC93C" stroke="#1D2327" stroke-width="2" stroke-linejoin="round"/>
+            <text x="16" y="22" font-family="sans-serif" font-weight="900" font-size="14" fill="#1D2327" text-anchor="middle">!</text>
+          </g>
+          <!-- Small pebbles -->
+          <circle cx="28" cy="58" r="3" fill="#1D2327"/>
+          <circle cx="88" cy="62" r="2.5" fill="#1D2327"/>
+          <circle cx="42" cy="70" r="2" fill="#1D2327"/>
+        </svg>
+      </div>
+
+      <div style="display:inline-flex; align-items:center; gap:6px; margin-bottom:8px;">
+        <span class="chip chip-reported mono font-bold" style="font-size:11px;">ERROR 404</span>
+        <span class="mono text-muted" style="font-size:12px;">ROAD_NOT_FOUND</span>
+      </div>
+
+      <h1 class="font-heading" style="font-size:2.2rem; margin:4px 0 12px 0; letter-spacing:-0.02em;">
+        You hit a digital pothole.
+      </h1>
+
+      <p class="text-muted" style="font-size:1.05rem; line-height:1.5; margin:0 0 24px 0;">
+        The page or ticket you were looking for doesn't exist, has been permanently removed, or our maintenance crew has already resurfaced it.
+      </p>
+
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <a href="/" class="btn btn-primary">
+          <svg class="icon icon-sm"><use href="/img/icons.svg#icon-pin"></use></svg>
+          Return to Home
+        </a>
+        <a href="/explore.html" class="btn btn-outline">
+          <svg class="icon icon-sm"><use href="/img/icons.svg#icon-list"></use></svg>
+          Explore Live Map
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/layout.js"></script>
+</body>
+</html>

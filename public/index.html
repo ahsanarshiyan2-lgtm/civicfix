@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicFix &bull; Spotted a problem on your street? Put it on record.</title>
+  <meta name="description" content="Report local potholes, broken streetlights, water leaks, and garbage. Everyone can see it, vote on it, and track it until it's fixed.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Google Fonts with local fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet & MarkerCluster CDNs -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
+  <!-- CivicFix CSS System -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <!-- Shared Header injected by js/layout.js -->
+  <header id="site-header"></header>
+
+  <main>
+    <!-- 1. ASYMMETRIC HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-left">
+            <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;">
+              <span class="stamp stamp-reported">NEIGHBORHOOD NOTICE BOARD</span>
+              <span class="mono" style="font-size:13px;color:var(--color-muted);">CF-TICKET REGISTRY</span>
+            </div>
+            <h1>
+              Spotted a problem on your street? <span class="hand-drawn-underline">Put it on record.</span>
+            </h1>
+            <p>
+              Take a photo, drop a pin, done. Everyone in the neighborhood can see it, vote on it, and watch it go from reported to fixed.
+            </p>
+            <div class="hero-buttons">
+              <a href="/report.html" class="btn btn-primary btn-lg">
+                <svg class="icon"><use href="/img/icons.svg#icon-pin"></use></svg>
+                Report a problem
+              </a>
+              <a href="/explore.html" class="btn btn-secondary btn-lg">
+                <svg class="icon"><use href="/img/icons.svg#icon-search"></use></svg>
+                Explore map &amp; list
+              </a>
+            </div>
+            <div class="hero-badges-strip">
+              <span class="hero-badge-pill"><span class="check-mark">✓</span> No login required to browse</span>
+              <span class="hero-badge-pill"><span class="check-mark">✓</span> 100% public tracking</span>
+              <span class="hero-badge-pill"><span class="check-mark">✓</span> Photo verification</span>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-image-wrapper">
+              <img src="/seed/hero_street.svg" alt="Rajiv Chowk Urban Avenue with streetlights and zebra crossing">
+            </div>
+
+            <!-- Overlapping live latest report card -->
+            <div class="hero-floating-card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:700;display:flex;align-items:center;">
+                  <span class="live-dot"></span> LIVE REPORT
+                </span>
+                <span class="ticket-no">CF-0006</span>
+              </div>
+              <strong style="font-size:13px;display:block;margin-bottom:4px;color:var(--color-ink);">
+                Open manhole near the bus stop
+              </strong>
+              <div style="font-size:12px;color:var(--color-muted);margin-bottom:8px;">
+                Connaught Place &bull; 31 upvotes
+              </div>
+              <a href="/explore.html" style="font-size:12px;font-weight:700;color:var(--status-in-progress);display:inline-flex;align-items:center;gap:4px;">
+                Track this report &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LIVE NUMBERS STRIP -->
+    <section class="numbers-strip" aria-label="City issue summary figures">
+      <div class="container">
+        <div class="numbers-grid">
+          <div class="number-item">
+            <div class="number-val" id="stat-reported">25</div>
+            <div class="number-label">Issues Reported</div>
+          </div>
+          <div class="number-item">
+            <div class="number-val" id="stat-fixed" style="color:var(--status-fixed)">5</div>
+            <div class="number-label">Resolved &amp; Fixed</div>
+          </div>
+          <div class="number-item">
+            <div class="number-val" id="stat-rate" style="color:var(--status-in-progress)">20%</div>
+            <div class="number-label">Fix Rate</div>
+          </div>
+          <div class="number-item">
+            <div class="number-val" id="stat-days">3.8 days</div>
+            <div class="number-label">Average Days to Fix</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS (3 NUMBERED STEPS CONNECTED BY A LINE) -->
+    <section class="section">
+      <div class="container">
+        <div style="text-align:center;max-width:680px;margin:0 auto var(--space-4) auto;">
+          <span class="stamp stamp-in-progress">SIMPLE PROCESS</span>
+          <h2 style="margin-top:12px;">How CivicFix works in three steps</h2>
+          <p style="margin:0 auto;">No complicated paperwork. Put problems on record in less than two minutes.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number-badge">1</div>
+            <h3>Spot and snap</h3>
+            <p>See a pothole, overflow, or dark street? Snap a clear photo and pick the category from the menu.</p>
+            <div class="step-illustration">
+              <svg class="icon icon-lg" style="width:48px;height:48px;color:var(--status-reported);"><use href="/img/icons.svg#icon-pothole"></use></svg>
+            </div>
+            <div class="mono" style="font-size:12px;color:var(--color-muted);">Step 1 &bull; 30 seconds</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number-badge">2</div>
+            <h3>Pin the place</h3>
+            <p>Click your location on the map or use your device's GPS. We'll check if someone already reported it nearby.</p>
+            <div class="step-illustration">
+              <svg class="icon icon-lg" style="width:48px;height:48px;color:var(--status-in-progress);"><use href="/img/icons.svg#icon-pin"></use></svg>
+            </div>
+            <div class="mono" style="font-size:12px;color:var(--color-muted);">Step 2 &bull; Instant duplicate check</div>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number-badge">3</div>
+            <h3>Track the fix</h3>
+            <p>Get a receipt ticket number like <span class="ticket-no">CF-0042</span>. Neighbors upvote it, and authorities post the after-repair photo.</p>
+            <div class="step-illustration">
+              <svg class="icon icon-lg" style="width:48px;height:48px;color:var(--status-fixed);"><use href="/img/icons.svg#icon-check"></use></svg>
+            </div>
+            <div class="mono" style="font-size:12px;color:var(--color-muted);">Step 3 &bull; Verified resolution</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RECENTLY FIXED WITH BEFORE/AFTER COMPARISON SLIDER -->
+    <section class="section section-alt">
+      <div class="container">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:var(--space-4);">
+          <div>
+            <span class="stamp stamp-fixed">PROVEN RESULTS</span>
+            <h2 style="margin-top:12px;margin-bottom:6px;">Recently fixed in the neighborhood</h2>
+            <p style="margin:0;">Real reports that went through municipal assessment and were successfully completed.</p>
+          </div>
+          <a href="/explore.html?status=fixed" class="btn btn-outline">
+            See all resolved repairs &rarr;
+          </a>
+        </div>
+
+        <div id="recently-fixed-container">
+          <!-- Filled by js/home.js with interactive comparison slider -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NEEDS ATTENTION LIST (TOP PRIORITY ISSUES) -->
+    <section class="section">
+      <div class="container">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:var(--space-4);">
+          <div>
+            <span class="stamp stamp-reported">NEEDS ATTENTION</span>
+            <h2 style="margin-top:12px;margin-bottom:6px;">Issues that need your vote</h2>
+            <p style="margin:0;">Ranked by neighbor upvotes and how long they've been waiting for inspection.</p>
+          </div>
+          <a href="/explore.html" class="btn btn-secondary">
+            Browse all 25 issues &rarr;
+          </a>
+        </div>
+
+        <div class="needs-attention-grid" id="needs-attention-list">
+          <!-- Populated dynamically by js/home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MAP PREVIEW WITH CUSTOM PINS & CLUSTERING -->
+    <section class="section section-alt">
+      <div class="container">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:var(--space-4);">
+          <div>
+            <span class="stamp stamp-in-progress">LIVE MAP PREVIEW</span>
+            <h2 style="margin-top:12px;margin-bottom:6px;">Explore what's happening around you</h2>
+            <p style="margin:0;">Teardrop pins indicate reported (terracotta), in progress (blue), and fixed (green) problems.</p>
+          </div>
+          <a href="/explore.html" class="btn btn-primary">
+            Open full split map &amp; list &rarr;
+          </a>
+        </div>
+
+        <div class="map-preview-container">
+          <div class="map-floating-overlay">
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#C8553D;"></span> Reported
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#2E6FA7;margin-left:8px;"></span> In Progress
+            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#3A7D5C;margin-left:8px;"></span> Fixed
+          </div>
+          <div id="map-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CATEGORY SHORTCUTS -->
+    <section class="section">
+      <div class="container">
+        <div style="margin-bottom:var(--space-4);">
+          <span class="stamp stamp-reported">ISSUE TYPES</span>
+          <h2 style="margin-top:12px;margin-bottom:6px;">Browse by problem category</h2>
+          <p style="margin:0;">Pick a category to see local reports or file a new ticket in that category.</p>
+        </div>
+
+        <div class="categories-grid" id="categories-grid">
+          <!-- Populated by js/home.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. WHAT HAPPENS AFTER YOU REPORT -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="after-report-box">
+          <span class="stamp stamp-fixed">TRANSPARENCY</span>
+          <h2 style="margin-top:12px;margin-bottom:8px;">What happens after you report a problem?</h2>
+          <p>
+            We don't hide your report in a closed ticketing queue. Every submission follows a clear, public life-cycle.
+          </p>
+
+          <div class="timeline-steps">
+            <div class="timeline-step">
+              <span class="mono" style="color:var(--status-reported);font-weight:700;">STAGE 01</span>
+              <h4>Public Record</h4>
+              <p>Your ticket gets a permanent CF number. It immediately appears on the neighborhood map and feed.</p>
+            </div>
+            <div class="timeline-step">
+              <span class="mono" style="color:var(--color-accent-hover);font-weight:700;">STAGE 02</span>
+              <h4>Community Votes</h4>
+              <p>Nearby neighbors verify and upvote the issue. High-vote reports rise to the top of the priority list.</p>
+            </div>
+            <div class="timeline-step">
+              <span class="mono" style="color:var(--status-in-progress);font-weight:700;">STAGE 03</span>
+              <h4>Municipal Review</h4>
+              <p>An authority administrator inspects the report, attaches an official note, and flags it In Progress.</p>
+            </div>
+            <div class="timeline-step">
+              <span class="mono" style="color:var(--status-fixed);font-weight:700;">STAGE 04</span>
+              <h4>Fixed with Photo</h4>
+              <p>When repairs finish, an "after" photo is uploaded. Everyone who upvoted receives an update.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FAQ TEASER ACCORDION -->
+    <section class="section">
+      <div class="container">
+        <div style="text-align:center;max-width:680px;margin:0 auto var(--space-4) auto;">
+          <span class="stamp stamp-in-progress">HELP &amp; ANSWERS</span>
+          <h2 style="margin-top:12px;">Frequently asked questions</h2>
+          <p style="margin:0 auto;">Honest answers about how CivicFix works and who is running it.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button class="faq-question">
+              Is CivicFix an official government application?
+              <span class="faq-icon">&darr;</span>
+            </button>
+            <div class="faq-answer">
+              CivicFix is an independent civic issue tracking platform engineered with hand-written C++17 algorithms. For any questions or suggestions, you can reach out directly to our project leads at <a href="mailto:ahsanarshiyan2@gmail.com" style="color:var(--color-ink);font-weight:700;">ahsanarshiyan2@gmail.com</a> and <a href="mailto:amanjotkaur.87270@gmail.com" style="color:var(--color-ink);font-weight:700;">amanjotkaur.87270@gmail.com</a>.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Is it free to report a problem or upvote?
+              <span class="faq-icon">&darr;</span>
+            </button>
+            <div class="faq-answer">
+              Yes, 100% free. Anyone can browse the public map and list without an account. Registering takes only 30 seconds if you want to track your reports or receive notifications.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How does the duplicate warning work?
+              <span class="faq-icon">&darr;</span>
+            </button>
+            <div class="faq-answer">
+              When you pick a location, our hand-written Quadtree spatial index scans for existing reports in the same category within 100 meters. If one exists, you can add your upvote instead of creating a duplicate ticket.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              What does the "Overdue" status badge mean?
+              <span class="faq-icon">&darr;</span>
+            </button>
+            <div class="faq-answer">
+              By default in our system settings, any reported issue that has remained open for longer than 7 days without resolution receives an "Overdue" badge, signaling that it needs escalated attention.
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:var(--space-4);">
+          <a href="/faq.html" class="btn btn-outline">Read all 10 common questions &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FINAL CALL TO ACTION BANNER -->
+    <section class="container">
+      <div class="cta-banner">
+        <h2>Ready to put your street on record?</h2>
+        <p>Takes two minutes. Add a photo, drop a pin, and keep your neighborhood informed.</p>
+        <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+          <a href="/report.html" class="btn btn-secondary btn-lg">
+            <svg class="icon"><use href="/img/icons.svg#icon-pin"></use></svg>
+            Report a problem now
+          </a>
+          <a href="/explore.html" class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.7);">
+            View neighborhood scoreboard
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer injected by js/layout.js -->
+  <footer id="site-footer"></footer>
+
+  <!-- Leaflet & Clustering Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <!-- CivicFix Scripts -->
+  <script src="/js/layout.js"></script>
+  <script src="/js/home.js"></script>
+</body>
+</html>

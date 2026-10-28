@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Reports &bull; CivicFix Activity</title>
+  <meta name="description" content="View issues you have reported and problems you have upvoted to follow their progress.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CivicFix CSS System -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="my-reports-page">
+  <!-- Shared Header injected by js/layout.js -->
+  <header id="site-header"></header>
+
+  <main class="my-reports-main container">
+    <div class="my-reports-header">
+      <div class="header-text-group">
+        <h1>My Civic Activity</h1>
+        <p>Keep track of problems you have put on record and issues you have upvoted in your neighborhood.</p>
+      </div>
+      <a href="/report.html" class="btn btn-primary btn-sm">
+        <svg class="icon icon-sm"><use href="/img/icons.svg#icon-pin"></use></svg>
+        Report a problem
+      </a>
+    </div>
+
+    <!-- Auth Prompt (when not logged in) -->
+    <div id="auth-required-notice" class="card auth-prompt-card" style="display:none;">
+      <div class="prompt-icon-circle">
+        <svg class="icon"><use href="/img/icons.svg#icon-user"></use></svg>
+      </div>
+      <h3>Sign in to view your activity</h3>
+      <p>Log in with your CivicFix account to see your reported issues and the problems you are following.</p>
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <a href="/login.html?redirect=/my-reports.html" class="btn btn-primary">Sign in</a>
+        <a href="/register.html" class="btn btn-secondary">Create an account</a>
+      </div>
+    </div>
+
+    <!-- Authenticated Activity Dashboard -->
+    <div id="activity-dashboard" style="display:none;">
+      <!-- Tab Controls -->
+      <div class="activity-tabs" role="tablist" aria-label="Activity tabs">
+        <button type="button" id="tab-reported-btn" class="activity-tab active" role="tab" aria-selected="true">
+          <svg class="icon icon-sm"><use href="/img/icons.svg#icon-pin"></use></svg>
+          Reported by me (<span id="reported-count">0</span>)
+        </button>
+        <button type="button" id="tab-upvoted-btn" class="activity-tab" role="tab" aria-selected="false">
+          <svg class="icon icon-sm"><use href="/img/icons.svg#icon-heart"></use></svg>
+          Upvoted by me (<span id="upvoted-count">0</span>)
+        </button>
+      </div>
+
+      <!-- Tab 1: Reported by Me -->
+      <section id="pane-reported" class="activity-pane active-pane" role="tabpanel" aria-labelledby="tab-reported-btn">
+        <div id="reported-cards-list" class="activity-cards-grid">
+          <!-- Cards injected via JS -->
+        </div>
+        <div id="reported-empty" class="card empty-activity-card" style="display:none;">
+          <h4>No reports yet</h4>
+          <p>You haven't reported any problems on your street. Spotted a pothole, broken streetlight, or garbage?</p>
+          <a href="/report.html" class="btn btn-primary btn-sm">Report a problem</a>
+        </div>
+      </section>
+
+      <!-- Tab 2: Upvoted by Me -->
+      <section id="pane-upvoted" class="activity-pane" role="tabpanel" aria-labelledby="tab-upvoted-btn" style="display:none;">
+        <div id="upvoted-cards-list" class="activity-cards-grid">
+          <!-- Cards injected via JS -->
+        </div>
+        <div id="upvoted-empty" class="card empty-activity-card" style="display:none;">
+          <h4>No upvoted issues</h4>
+          <p>You haven't upvoted any reports yet. Explore the city map to vote for issues that need attention.</p>
+          <a href="/explore.html" class="btn btn-secondary btn-sm">Explore issues</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/my-reports.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About CivicFix – Community Issue Tracking & Architecture</title>
+  <meta name="description" content="Learn why CivicFix was built, its high-performance C++17 algorithmic engine, and the leadership team behind the platform.">
+  <meta property="og:title" content="About CivicFix – Community Issue Tracking & Architecture">
+  <meta property="og:description" content="A real-time community civic issue reporting platform built from scratch with high-performance C++17 architecture.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="bg-paper">
+  <div id="site-header"></div>
+
+  <main class="container py-8" style="max-width:1200px;">
+    <!-- Headline Section -->
+    <header class="text-center mb-8">
+      <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <span class="chip chip-outline chip-sm mono" style="font-size:11px; font-weight:700;">ENGINEERING ARCHITECTURE</span>
+        <span class="text-muted" style="font-size:13px;">High-Performance C++17 Core</span>
+      </div>
+      <h1 class="font-heading" style="font-size:2.8rem; margin:0 0 12px 0; letter-spacing:-0.03em;">
+        About <span style="border-bottom:4px solid var(--color-accent);">CivicFix</span>
+      </h1>
+      <p class="text-muted" style="font-size:1.15rem; line-height:1.55; margin:0 auto; max-width:720px;">
+        A public platform demonstrating that thoughtful software engineering and hand-crafted algorithms make neighborhood problem tracking faster, cleaner, and accountable.
+      </p>
+    </header>
+
+    <!-- Platform Mission Statement -->
+    <section class="card p-5 mb-8" style="border:2px solid var(--color-ink); background:var(--color-card); box-shadow:var(--shadow-flat);">
+      <div style="display:flex; align-items:flex-start; gap:16px;">
+        <div style="font-size:2.2rem; flex-shrink:0;">🏛️</div>
+        <div>
+          <h2 class="font-heading" style="font-size:1.25rem; margin:0 0 6px 0; color:var(--color-ink);">
+            Our Mission: Transparent, Photographic Civic Accountability
+          </h2>
+          <p style="margin:0 0 8px 0; font-size:0.95rem; line-height:1.5; color:var(--color-ink);">
+            <strong>CivicFix is an open, independent community platform connecting citizens and municipal contractors through real-time tracking and verified photographic proof of fixes.</strong>
+          </p>
+          <p style="margin:0; font-size:0.9rem; line-height:1.5; color:var(--color-muted);">
+            By combining high-speed spatial indexing, transparent public priority queues, and mandatory before/after photos upon repair completion, CivicFix ensures local hazards never disappear into bureaucratic backlogs.
+          </p>
+          <div style="margin-top:12px; display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="mailto:ahsanarshiyan2@gmail.com" class="btn btn-sm btn-outline">✉ ahsanarshiyan2@gmail.com</a>
+            <a href="mailto:amanjotkaur.87270@gmail.com" class="btn btn-sm btn-outline">✉ amanjotkaur.87270@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why This Project Exists -->
+    <section class="card p-6 mb-8" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm);">
+      <h2 class="font-heading" style="font-size:1.6rem; margin-top:0; margin-bottom:12px;">Why We Built CivicFix</h2>
+      <p class="text-muted" style="font-size:1rem; line-height:1.6; margin-bottom:12px;">
+        Traditional civic complaint portals are often frustrating: slow portals, opaque ticket numbers that disappear into bureaucratic black holes, and zero visibility into whether neighbors are facing the exact same hazard.
+      </p>
+      <p class="text-muted" style="font-size:1rem; line-height:1.6; margin-bottom:12px;">
+        We built CivicFix around three fundamental ideas:
+      </p>
+      <ul style="padding-left:20px; line-height:1.6; margin-bottom:12px;" class="text-muted">
+        <li><strong>Sub-Minute Reporting:</strong> Anyone with a phone can drop a pin, snap a photo, and report a problem in under 60 seconds without complex forms.</li>
+        <li><strong>Community Prioritization:</strong> Neighbors can upvote recurring hazards. Hand-written algorithms ensure acute issues immediately rise to the top of repair queues.</li>
+        <li><strong>Photographic Proof of Fixes:</strong> Before/after sliders ensure that when an issue is closed as "Fixed", real photographic evidence is attached for everyone to see.</li>
+      </ul>
+    </section>
+
+    <!-- Architecture & Hand-Written Data Structures -->
+    <section class="card p-6 mb-8" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm);">
+      <h2 class="font-heading" style="font-size:1.6rem; margin-top:0; margin-bottom:8px;">Under the Hood: Technical Architecture</h2>
+      <p class="text-muted mb-6" style="font-size:0.95rem; line-height:1.5;">
+        CivicFix is written from scratch in modern <strong>C++17</strong> with zero heavyweight frameworks. The core spatial, ranking, search, and queueing capabilities are powered by our own hand-written data structures:
+      </p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+        <div class="p-4" style="background:var(--color-paper); border:var(--border-subtle); border-radius:4px;">
+          <div class="mono font-bold" style="font-size:13px; color:var(--status-in-progress); margin-bottom:4px;">1. 2D QUADTREE</div>
+          <div style="font-size:0.88rem; line-height:1.45; color:var(--color-ink);">
+            Recursively partitions geographic coordinates. Powers 100m proximity duplicate detection and viewport map range queries with a <strong>37.4x speedup</strong> over linear loops.
+          </div>
+        </div>
+
+        <div class="p-4" style="background:var(--color-paper); border:var(--border-subtle); border-radius:4px;">
+          <div class="mono font-bold" style="font-size:13px; color:var(--status-fixed); margin-bottom:4px;">2. MAX-HEAP</div>
+          <div style="font-size:0.88rem; line-height:1.45; color:var(--color-ink);">
+            Powers the "Needs attention" list. Dynamically calculates priority scores = <code>(upvotes × 2) + days_open</code> with O(N) heapify and O(K log N) top-K extraction.
+          </div>
+        </div>
+
+        <div class="p-4" style="background:var(--color-paper); border:var(--border-subtle); border-radius:4px;">
+          <div class="mono font-bold" style="font-size:13px; color:var(--status-reported); margin-bottom:4px;">3. PREFIX TRIE</div>
+          <div style="font-size:0.88rem; line-height:1.45; color:var(--color-ink);">
+            Powers instant search autocomplete across issue titles, categories, areas, and ticket receipts in O(L) time using breadth-first suggestion traversal.
+          </div>
+        </div>
+
+        <div class="p-4" style="background:var(--color-paper); border:var(--border-subtle); border-radius:4px;">
+          <div class="mono font-bold" style="font-size:13px; color:var(--color-ink); margin-bottom:4px;">4. FIFO QUEUE & HASH TABLE</div>
+          <div style="font-size:0.88rem; line-height:1.45; color:var(--color-ink);">
+            A custom linked FIFO Queue processes background notification dispatches, while chaining Hash Tables provide O(1) session and email lookups.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Team Section -->
+    <section class="mb-8" aria-label="Platform Leadership Team">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <div>
+          <h2 class="font-heading" style="font-size:1.6rem; margin:0 0 4px 0;">Platform Leadership & Core Engineers</h2>
+          <p class="text-muted" style="margin:0; font-size:0.95rem;">
+            The engineering team designing, building, and maintaining the CivicFix infrastructure:
+          </p>
+        </div>
+        <span class="chip chip-outline chip-sm mono">Core Leads</span>
+      </div>
+
+      <div id="team-container" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px;">
+        <p class="text-muted" style="text-align:center; padding:32px;">Loading engineering team roster...</p>
+      </div>
+    </section>
+
+    <!-- Back Home CTA -->
+    <div class="text-center pt-4">
+      <a href="/" class="btn btn-outline">
+        <svg class="icon icon-sm"><use href="/img/icons.svg#icon-pin"></use></svg>
+        Return to CivicFix Home
+      </a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    // Load Team Roster from public/data/team.json
+    (async function () {
+      const container = document.getElementById('team-container');
+      try {
+        const res = await fetch('/data/team.json');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const team = await res.json();
+
+        container.innerHTML = team.map(member => `
+          <div class="card p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); background:var(--color-card); display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+                <div style="width:44px; height:44px; border-radius:50%; background:var(--color-accent); border:var(--border-ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-heading); font-weight:800; font-size:1.1rem; color:var(--color-ink); flex-shrink:0;">
+                  ${member.avatar || 'CF'}
+                </div>
+                <div>
+                  <h3 class="font-heading" style="font-size:1.15rem; margin:0 0 2px 0;">${member.name}</h3>
+                  <span class="mono" style="font-size:11px; font-weight:700; color:var(--status-in-progress); display:block;">
+                    ${member.role}
+                  </span>
+                </div>
+              </div>
+              <p style="font-size:0.9rem; line-height:1.5; color:var(--color-muted); margin:0 0 16px 0;">
+                ${member.bio}
+              </p>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <span class="chip chip-sm" style="background:var(--color-paper); border:var(--border-subtle); font-size:11px; font-weight:700;">
+                Focus: ${member.focus}
+              </span>
+              ${member.email ? `<a href="mailto:${member.email}" style="font-size:11px; font-weight:700; color:var(--color-ink); text-decoration:underline;">✉ ${member.email}</a>` : ''}
+            </div>
+          </div>
+        `).join('');
+
+      } catch (err) {
+        console.warn('Failed to load team roster', err);
+        container.innerHTML = `<p class="text-muted" style="text-align:center;">Team roster will load from public/data/team.json.</p>`;
+      }
+    })();
+  </script>
+</body>
+</html>

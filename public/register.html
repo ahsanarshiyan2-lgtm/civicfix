@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Citizen Account &bull; CivicFix</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=JetBrains+Mono:wght@500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="auth-page-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="stamp stamp-reported" style="margin-bottom:12px;">NEW CITIZEN REGISTRY</span>
+        <h1>Create your account</h1>
+        <p style="font-size:0.95rem;margin-bottom:16px;">
+          Takes 30 seconds. Put problems on record, receive live fix updates, and verify local repairs.
+        </p>
+      </div>
+
+      <div id="auth-error" class="auth-error-banner" role="alert"></div>
+
+      <form id="register-form" novalidate>
+        <div class="form-group">
+          <label for="name" class="form-label">Full Name</label>
+          <input type="text" id="name" class="form-control" placeholder="e.g. Sunita Rao" required autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="name@example.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Create Password</label>
+          <div class="password-toggle-wrapper">
+            <input type="password" id="password" class="form-control" placeholder="At least 6 characters" required autocomplete="new-password">
+            <button type="button" class="password-toggle-btn" aria-label="Toggle password visibility">Show</button>
+          </div>
+          <small class="mono" style="font-size:11px;color:var(--color-muted);display:block;margin-top:4px;">
+            Must be at least 6 characters. Hashed with salt &amp; SHA-256.
+          </small>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;">
+          Create Citizen Account
+        </button>
+      </form>
+
+      <div class="auth-footer-links">
+        Already have an account? <a href="/login.html" style="font-weight:700;color:var(--status-in-progress);">Sign in instead &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

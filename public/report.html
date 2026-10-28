@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicFix &bull; Report a Problem</title>
+  <meta name="description" content="Report a pothole, broken streetlight, garbage, or water leak in under a minute. Get a tracking ticket number.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Google Fonts with local fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- CivicFix CSS System -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <!-- Shared Header injected by js/layout.js -->
+  <header id="site-header"></header>
+
+  <main class="wizard-page">
+    <div class="container container-sm">
+      
+      <!-- Wizard Card Container -->
+      <div class="card wizard-card">
+        
+        <!-- Header & Progress Steps -->
+        <div class="wizard-header">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="stamp stamp-reported">NEW CITIZEN DISPATCH</span>
+              <span class="mono" style="font-size:12px;color:var(--color-muted);">FORM CF-01</span>
+            </div>
+            <div id="draft-saved-indicator" class="mono" style="font-size:11px;color:var(--status-fixed);display:none;">
+              &bull; Draft saved locally
+            </div>
+          </div>
+
+          <h1 id="wizard-title" class="wizard-main-title">
+            What's the <span class="hand-drawn-underline">problem?</span>
+          </h1>
+          <p id="wizard-subtitle" class="wizard-subtitle">
+            Takes under a minute. Pick a category, drop a pin, and upload a photo.
+          </p>
+
+          <!-- 3-Step Visual Progress Bar -->
+          <div class="wizard-stepper" role="tablist" aria-label="Reporting progress">
+            <div class="step-item active" id="step-nav-1" data-step="1">
+              <span class="step-circle">1</span>
+              <span class="step-label">Problem type</span>
+            </div>
+            <div class="step-connector" id="connector-1"></div>
+            <div class="step-item" id="step-nav-2" data-step="2">
+              <span class="step-circle">2</span>
+              <span class="step-label">Location</span>
+            </div>
+            <div class="step-connector" id="connector-2"></div>
+            <div class="step-item" id="step-nav-3" data-step="3">
+              <span class="step-circle">3</span>
+              <span class="step-label">Details &amp; Photo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Global Wizard Error Banner -->
+        <div id="wizard-error" class="alert alert-danger" style="display:none;margin-bottom:20px;"></div>
+
+        <!-- ================================================================
+             STEP 1: CATEGORY PICKER
+             ================================================================ -->
+        <section id="step-1" class="wizard-step-section active" aria-labelledby="step-1-heading">
+          <h2 id="step-1-heading" class="sr-only">Step 1: Pick Problem Type</h2>
+          <div class="category-picker-grid" id="category-grid">
+            <!-- Rendered by JS or default fallback -->
+            <button type="button" class="cat-picker-btn" data-category="1" aria-pressed="false">
+              <div class="cat-btn-icon">
+                <svg class="icon"><use href="/img/icons.svg#icon-pothole"></use></svg>
+              </div>
+              <span class="cat-btn-title">Roads &amp; Potholes</span>
+              <span class="cat-btn-desc">Craters, asphalt cracks, uneven road</span>
+            </button>
+
+            <button type="button" class="cat-picker-btn" data-category="2" aria-pressed="false">
+              <div class="cat-btn-icon">
+                <svg class="icon"><use href="/img/icons.svg#icon-light"></use></svg>
+              </div>
+              <span class="cat-btn-title">Street Lighting</span>
+              <span class="cat-btn-desc">Dead lamps, flickering light, loose pole</span>
+            </button>
+
+            <button type="button" class="cat-picker-btn" data-category="3" aria-pressed="false">
+              <div class="cat-btn-icon">
+                <svg class="icon"><use href="/img/icons.svg#icon-trash"></use></svg>
+              </div>
+              <span class="cat-btn-title">Garbage &amp; Sanitation</span>
+              <span class="cat-btn-desc">Overflowing vat, dumped waste, odor</span>
+            </button>
+
+            <button type="button" class="cat-picker-btn" data-category="4" aria-pressed="false">
+              <div class="cat-btn-icon">
+                <svg class="icon"><use href="/img/icons.svg#icon-water"></use></svg>
+              </div>
+              <span class="cat-btn-title">Water Leakage</span>
+              <span class="cat-btn-desc">Broken pipeline, flooded valve, wastage</span>
+            </button>
+
+            <button type="button" class="cat-picker-btn" data-category="5" aria-pressed="false">
+              <div class="cat-btn-icon">
+                <svg class="icon"><use href="/img/icons.svg#icon-drain"></use></svg>
+              </div>
+              <span class="cat-btn-title">Open Drains &amp; Sewage</span>
+              <span class="cat-btn-desc">Missing manhole lid, clogged storm drain</span>
+            </button>
+
+            <button type="button" class="cat-picker-btn" data-category="6" aria-pressed="false">
+              <div class="cat-btn-icon">
+                <svg class="icon"><use href="/img/icons.svg#icon-sign"></use></svg>
+              </div>
+              <span class="cat-btn-title">Traffic &amp; Road Signs</span>
+              <span class="cat-btn-desc">Missing zebra, bent sign, blocked blind curve</span>
+            </button>
+
+            <button type="button" class="cat-picker-btn" data-category="7" aria-pressed="false">
+              <div class="cat-btn-icon">
+                <svg class="icon"><use href="/img/icons.svg#icon-park"></use></svg>
+              </div>
+              <span class="cat-btn-title">Parks &amp; Trees</span>
+              <span class="cat-btn-desc">Dangerous dead bough, damaged benches</span>
+            </button>
+
+            <button type="button" class="cat-picker-btn" data-category="8" aria-pressed="false">
+              <div class="cat-btn-icon">
+                <svg class="icon"><use href="/img/icons.svg#icon-building"></use></svg>
+              </div>
+              <span class="cat-btn-title">Public Facilities</span>
+              <span class="cat-btn-desc">Damaged bus shelter, community toilets</span>
+            </button>
+          </div>
+
+          <div class="wizard-actions">
+            <div></div>
+            <button type="button" id="btn-to-step-2" class="btn btn-primary" disabled>
+              Continue to location &rarr;
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STEP 2: LOCATION PICKER (MAP & GEOCODING)
+             ================================================================ -->
+        <section id="step-2" class="wizard-step-section" aria-labelledby="step-2-heading" style="display:none;">
+          <h2 id="step-2-heading" class="sr-only">Step 2: Choose Location</h2>
+          
+          <div class="location-top-bar">
+            <div>
+              <strong style="display:block;font-size:1.05rem;">Click the map or drag the pin</strong>
+              <span style="font-size:0.875rem;color:var(--color-muted);">
+                Position the pin right where the issue is located on the street.
+              </span>
+            </div>
+            <button type="button" id="btn-use-gps" class="btn btn-secondary btn-sm" style="display:inline-flex;align-items:center;gap:6px;">
+              <svg class="icon icon-sm"><use href="/img/icons.svg#icon-pin"></use></svg>
+              Use my current location
+            </button>
+          </div>
+
+          <!-- Map Container -->
+          <div class="wizard-map-wrapper">
+            <div id="report-map"></div>
+            <div class="map-crosshair-hint">
+              <span class="chip chip-reported" style="font-size:11px;box-shadow:var(--shadow-flat-sm);">
+                Drag pin to adjust location
+              </span>
+            </div>
+          </div>
+
+          <!-- Address & Area Inputs with Reverse Geocode Feedback -->
+          <div class="location-inputs-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <label for="address_text" class="field-label" style="margin-bottom:0;">
+                Detected Address / Landmark
+              </label>
+              <span id="geocode-status" class="mono" style="font-size:11px;color:var(--color-muted);">
+                Ready
+              </span>
+            </div>
+            <input type="text" id="address_text" class="input-text" placeholder="e.g. Near Metro Gate 2, Rajiv Chowk">
+            
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+              <div>
+                <label for="area_name" class="field-label">Neighborhood / Ward Area</label>
+                <input type="text" id="area_name" class="input-text" placeholder="e.g. Connaught Place">
+              </div>
+              <div>
+                <label class="field-label">GPS Coordinates</label>
+                <div class="input-text mono" style="background:#F4EFE6;color:var(--color-ink);display:flex;align-items:center;" id="coords-display">
+                  28.6139, 77.2090
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instant Duplicate Detection Box (If found within 100m) -->
+          <div id="duplicate-warning-step2" class="duplicate-warning-box" style="display:none;margin-top:16px;">
+            <div class="duplicate-warning-header">
+              <span class="stamp stamp-overdue">POSSIBLE DUPLICATE FOUND</span>
+              <span id="dup-distance-badge" class="chip chip-reported" style="font-size:11px;">14m away</span>
+            </div>
+            <p style="margin:8px 0;font-size:0.95rem;">
+              <strong>Looks like someone already reported this:</strong>
+            </p>
+            <div class="duplicate-issue-snippet">
+              <div>
+                <span class="ticket-no" id="dup-ticket">CF-0006</span>
+                <span id="dup-title" style="font-weight:700;margin-left:8px;">Open manhole near the bus stop</span>
+              </div>
+              <div style="font-size:0.85rem;color:var(--color-muted);margin-top:4px;" id="dup-meta">
+                Connaught Place &bull; 31 upvotes &bull; Status: Reported
+              </div>
+            </div>
+            <div class="duplicate-actions" style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-upvote-duplicate" title="Upvoting is finalized in Phase E">
+                👍 Add your vote instead (CF-0006)
+              </button>
+              <span style="font-size:0.85rem;color:var(--color-muted);">or continue if your report is different.</span>
+            </div>
+          </div>
+
+          <div class="wizard-actions">
+            <button type="button" id="btn-back-to-step-1" class="btn btn-secondary">
+              &larr; Back
+            </button>
+            <button type="button" id="btn-to-step-3" class="btn btn-primary">
+              Continue to details &rarr;
+            </button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             STEP 3: DETAILS & PHOTO UPLOAD
+             ================================================================ -->
+        <section id="step-3" class="wizard-step-section" aria-labelledby="step-3-heading" style="display:none;">
+          <h2 id="step-3-heading" class="sr-only">Step 3: Details and Photo</h2>
+
+          <!-- Duplicate Warning Recap (if nearby exists) -->
+          <div id="duplicate-warning-step3" class="duplicate-warning-box" style="display:none;margin-bottom:20px;">
+            <div class="duplicate-warning-header">
+              <span class="stamp stamp-overdue">SIMILAR ISSUE NEARBY</span>
+              <span id="dup3-dist" class="chip chip-reported" style="font-size:11px;">14m away</span>
+            </div>
+            <p style="font-size:0.9rem;margin:6px 0;">
+              Ticket <strong id="dup3-ticket">CF-0006</strong> was reported nearby. If this is the same problem, upvoting helps it move up faster!
+            </p>
+          </div>
+
+          <!-- Form Fields -->
+          <form id="report-form" novalidate>
+            <div class="form-group">
+              <label for="title" class="field-label">
+                Problem Title <span class="required-star">*</span>
+              </label>
+              <input type="text" id="title" class="input-text" maxlength="150" placeholder="e.g. Deep pothole right outside school main gate" required>
+              <div class="field-hint">Be specific about what happened so road crews recognize it immediately.</div>
+              <div class="field-error" id="title-error"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="description" class="field-label">
+                Description &amp; Safety Hazard <span class="required-star">*</span>
+              </label>
+              <textarea id="description" class="input-textarea" rows="4" placeholder="e.g. Asphalt collapsed over the weekend. Two cyclists have already fallen here in the rain. Needs gravel fill and resurfacing." required></textarea>
+              <div class="field-hint">Mention landmarks, depth, or risks to vehicles and walkers.</div>
+              <div class="field-error" id="desc-error"></div>
+            </div>
+
+            <!-- Photo Upload with Client-Side Auto Compress -->
+            <div class="form-group">
+              <label class="field-label">
+                Photo of the Issue <span class="required-star">*</span>
+              </label>
+              
+              <div class="photo-drop-zone" id="photo-drop-zone">
+                <input type="file" id="photo-input" accept="image/jpeg,image/png,image/jpg" class="photo-file-hidden">
+                
+                <div id="photo-empty-state" class="photo-empty-prompt">
+                  <div class="cat-btn-icon" style="margin-bottom:8px;">
+                    <svg class="icon"><use href="/img/icons.svg#icon-pothole"></use></svg>
+                  </div>
+                  <strong style="font-size:1rem;color:var(--color-ink);">Take or upload a photo</strong>
+                  <span style="font-size:0.875rem;color:var(--color-muted);margin:4px 0 12px 0;">
+                    JPG or PNG up to 5 MB. Automatically optimized before sending.
+                  </span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-browse-photo">
+                    Choose Photo
+                  </button>
+                </div>
+
+                <!-- Photo Preview State -->
+                <div id="photo-preview-state" style="display:none;width:100%;">
+                  <div class="photo-preview-wrapper">
+                    <img id="preview-img" src="" alt="Issue photo preview">
+                    <button type="button" class="btn-remove-photo" id="btn-remove-photo" aria-label="Remove photo">
+                      &times;
+                    </button>
+                  </div>
+                  <div class="photo-compression-info" id="compression-info">
+                    <span>Compressing image...</span>
+                  </div>
+                </div>
+              </div>
+              <div class="field-error" id="photo-error"></div>
+            </div>
+
+            <!-- Summary Receipt Preview Before Submit -->
+            <div class="report-summary-box">
+              <div class="summary-header">
+                <span class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.05em;color:var(--color-muted);">
+                  SUMMARY RECEIPT PREVIEW
+                </span>
+                <span id="preview-category-chip" class="chip chip-reported" style="font-size:11px;">
+                  Roads &amp; Potholes
+                </span>
+              </div>
+              <div class="summary-body">
+                <div style="font-size:0.9rem;margin-bottom:6px;">
+                  <strong id="preview-title-text" style="color:var(--color-ink);">Your title will appear here</strong>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;font-size:0.85rem;color:var(--color-muted);">
+                  <svg class="icon icon-sm"><use href="/img/icons.svg#icon-pin"></use></svg>
+                  <span id="preview-location-text">Connaught Place &bull; Near Metro Gate 2</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submission Actions -->
+            <div class="wizard-actions">
+              <button type="button" id="btn-back-to-step-2" class="btn btn-secondary">
+                &larr; Back
+              </button>
+              <button type="submit" id="btn-submit-report" class="btn btn-primary btn-lg">
+                Submit Report on Record
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ================================================================
+             STEP 4: SUCCESS CONFIRMATION RECEIPT
+             ================================================================ -->
+        <section id="step-success" class="wizard-step-section" style="display:none;text-align:center;padding:24px 0;">
+          <div class="success-stamp-circle">
+            <svg class="icon icon-lg" style="color:var(--status-fixed);"><use href="/img/icons.svg#icon-fixed"></use></svg>
+          </div>
+
+          <span class="stamp stamp-fixed" style="margin-bottom:12px;display:inline-block;">
+            REPORT SUBMITTED &bull; ON RECORD
+          </span>
+
+          <h2 style="font-size:1.85rem;margin-bottom:8px;">
+            Got it. Your problem is on the public board.
+          </h2>
+          <p style="color:var(--color-muted);max-width:480px;margin:0 auto 24px auto;">
+            Anyone nearby can now view it, verify it, and add their vote. You'll receive updates as authorities inspect and resolve it.
+          </p>
+
+          <!-- Ticket Box -->
+          <div class="ticket-receipt-card">
+            <div class="ticket-receipt-top">
+              <span class="mono" style="font-size:11px;color:var(--color-muted);">TRACKING TICKET NUMBER</span>
+              <span class="chip chip-reported" style="font-size:11px;">Status: Reported</span>
+            </div>
+            <div class="ticket-large-number" id="success-ticket-number">
+              CF-0026
+            </div>
+            <div style="font-size:0.9rem;color:var(--color-ink);margin-bottom:12px;" id="success-issue-title">
+              Deep pothole near metro gate 2
+            </div>
+            <div class="ticket-receipt-footer">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-ticket">
+                📋 Copy Ticket
+              </button>
+              <span class="mono" style="font-size:11px;color:var(--color-muted);" id="success-date">
+                Today
+              </span>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px;flex-wrap:wrap;">
+            <a href="/explore.html" id="btn-track-report" class="btn btn-primary">
+              Track this report &rarr;
+            </a>
+            <button type="button" id="btn-report-another" class="btn btn-secondary">
+              Report another problem
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared Footer injected by js/layout.js -->
+  <footer id="site-footer"></footer>
+
+  <!-- Leaflet JS CDN -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- CivicFix Scripts -->
+  <script src="/js/layout.js"></script>
+  <script src="/js/report.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- Subtle Paper Background Texture -->
+  <rect width="100%" height="100%" fill="#FBF8F3"/>
+  <rect x="15" y="15" width="770" height="470" fill="#FFFFFF" stroke="#1D2327" stroke-width="1.5" rx="4"/>
+  
+  <!-- Header Bar -->
+  <rect x="15" y="15" width="770" height="70" fill="#F4EFE6" stroke="#1D2327" stroke-width="1.5"/>
+  <text x="35" y="55" font-family="'Bricolage Grotesque', sans-serif" font-size="22" font-weight="700" fill="#1D2327">Fallen Banyan Bough on Distribution Wires</text>
+  
+  <!-- Rubber Stamp Badge -->
+  <g transform="translate(620, 28) rotate(-2)">
+    <rect x="0" y="0" width="135" height="34" fill="none" stroke="#2E6FA7" stroke-width="2.5" rx="2"/>
+    <text x="67" y="24" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800" fill="#2E6FA7" text-anchor="middle" letter-spacing="1">IN PROGRESS</text>
+  </g>
+  
+  <!-- Artwork Container -->
+  
+            <rect x="40" y="120" width="720" height="340" fill="#E1DBD0" rx="6"/>
+            <!-- High Tension Overhead Cables -->
+            <line x1="40" y1="260" x2="760" y2="280" stroke="#212121" stroke-width="4"/>
+            <line x1="40" y1="290" x2="760" y2="310" stroke="#212121" stroke-width="4"/>
+            <!-- Heavy Brown Bough resting across them -->
+            <path d="M 220 120 Q 360 220 540 330" stroke="#5D4037" stroke-width="28" stroke-linecap="round" fill="none"/>
+            <path d="M 380 230 Q 480 180 560 190" stroke="#5D4037" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <circle cx="500" cy="190" r="30" fill="#3A7D5C" opacity="0.8"/>
+            <circle cx="430" cy="270" r="35" fill="#3A7D5C" opacity="0.8"/>
+        
+  
+  <!-- Footer Caption -->
+  <rect x="15" y="445" width="770" height="40" fill="#FBF8F3" stroke="#E4DED3" stroke-width="1"/>
+  <text x="35" y="470" font-family="'Public Sans', sans-serif" font-size="13" fill="#5B6469">Heavy dead branch snapped in gale and weighing down 11kV lines</text>
+  <text x="765" y="470" font-family="'JetBrains Mono', monospace" font-size="12" fill="#88929A" text-anchor="end">CivicFix Photo Record</text>
+</svg>

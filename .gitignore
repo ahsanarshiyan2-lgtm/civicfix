@@ -1,0 +1,20 @@
+# Build artifacts
+build/
+bin/
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.a
+*.o
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary profiles & tests
+.edge-temp-profile*/
+docs/screenshots/

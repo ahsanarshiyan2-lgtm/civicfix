@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions – CivicFix</title>
+  <meta name="description" content="Answers to 10 common questions about reporting civic problems, privacy, photo rules, upvoting, and verified resolution on CivicFix.">
+  <meta property="og:title" content="Frequently Asked Questions – CivicFix">
+  <meta property="og:description" content="Answers to common questions about reporting civic hazards, photo proof, community upvotes, and resolution timelines.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="bg-paper">
+  <div id="site-header"></div>
+
+  <main class="container py-8" style="max-width:1100px;">
+    <!-- Headline Section -->
+    <header class="text-center mb-8">
+      <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <span class="chip chip-outline chip-sm mono" style="font-size:11px; font-weight:700;">COMMUNITY HELP & TRANSPARENCY</span>
+      </div>
+      <h1 class="font-heading" style="font-size:2.8rem; margin:0 0 12px 0; letter-spacing:-0.03em;">
+        Frequently Asked <span style="border-bottom:4px solid var(--color-accent);">Questions</span>
+      </h1>
+      <p class="text-muted" style="font-size:1.15rem; line-height:1.55; margin:0 auto;">
+        Plain answers about how reporting works, photo guidelines, priority ranking, and verified repair proof.
+      </p>
+    </header>
+
+    <!-- Controls Row: Count & Expand/Collapse All -->
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+      <span class="mono text-muted" style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;">
+        Showing 10 Common Questions & Answers
+      </span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="faq-expand-all" class="btn btn-sm btn-outline" style="font-size:12px; padding:4px 10px;">
+          Expand All Answers
+        </button>
+        <button type="button" id="faq-collapse-all" class="btn btn-sm btn-outline" style="font-size:12px; padding:4px 10px;">
+          Collapse All
+        </button>
+      </div>
+    </div>
+
+    <!-- 10 Questions Accordion -->
+    <section class="faq-accordion-section mb-10" aria-label="Frequently Asked Questions Accordion">
+      <div class="faq-list" style="display:flex; flex-direction:column; gap:16px;">
+
+        <!-- Q1 -->
+        <details class="card faq-item p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); cursor:pointer;" open>
+          <summary class="font-heading" style="font-size:1.2rem; font-weight:700; color:var(--color-ink); list-style:none; display:flex; justify-content:space-between; align-items:center; outline:none;">
+            <span>1. Is CivicFix completely free to use?</span>
+            <span class="faq-toggle-icon mono" style="font-size:1.3rem; font-weight:800; color:var(--color-ink);">&#8722;</span>
+          </summary>
+          <div class="faq-answer mt-3 pt-3" style="border-top:1.5px solid var(--color-lines); color:var(--color-ink); font-size:1rem; line-height:1.65; background:var(--color-paper); padding:14px 18px; border-radius:6px;">
+            <strong>Yes, 100% free.</strong> Any resident can browse the map, search local reports, register an account, and file problems without any fees, paywalls, or premium tiers.
+          </div>
+        </details>
+
+        <!-- Q2 -->
+        <details class="card faq-item p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); cursor:pointer;" open>
+          <summary class="font-heading" style="font-size:1.2rem; font-weight:700; color:var(--color-ink); list-style:none; display:flex; justify-content:space-between; align-items:center; outline:none;">
+            <span>2. Who sees my report and photo once submitted?</span>
+            <span class="faq-toggle-icon mono" style="font-size:1.3rem; font-weight:800; color:var(--color-ink);">&#8722;</span>
+          </summary>
+          <div class="faq-answer mt-3 pt-3" style="border-top:1.5px solid var(--color-lines); color:var(--color-ink); font-size:1rem; line-height:1.65; background:var(--color-paper); padding:14px 18px; border-radius:6px;">
+            CivicFix is an open community notice board. Once you submit a report, your problem title, description, category, photo, approximate location pin, and display name are publicly visible on the map and explore list. Your email address and account credentials remain strictly confidential and are never published.
+          </div>
+        </details>
+
+        <!-- Q3 -->
+        <details class="card faq-item p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); cursor:pointer;" open>
+          <summary class="font-heading" style="font-size:1.2rem; font-weight:700; color:var(--color-ink); list-style:none; display:flex; justify-content:space-between; align-items:center; outline:none;">
+            <span>3. Can I report a problem anonymously?</span>
+            <span class="faq-toggle-icon mono" style="font-size:1.3rem; font-weight:800; color:var(--color-ink);">&#8722;</span>
+          </summary>
+          <div class="faq-answer mt-3 pt-3" style="border-top:1.5px solid var(--color-lines); color:var(--color-ink); font-size:1rem; line-height:1.65; background:var(--color-paper); padding:14px 18px; border-radius:6px;">
+            An account is required to submit reports to prevent automated spam and bots. However, you are welcome to choose any display name or pseudonym you prefer. You do not need to provide phone numbers, physical home addresses, or government ID.
+          </div>
+        </details>
+
+        <!-- Q4 -->
+        <details class="card faq-item p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); cursor:pointer;" open>
+          <summary class="font-heading" style="font-size:1.2rem; font-weight:700; color:var(--color-ink); list-style:none; display:flex; justify-content:space-between; align-items:center; outline:none;">
+            <span>4. Is CivicFix officially run by the government or municipality?</span>
+            <span class="faq-toggle-icon mono" style="font-size:1.3rem; font-weight:800; color:var(--color-ink);">&#8722;</span>
+          </summary>
+          <div class="faq-answer mt-3 pt-3" style="border-top:1.5px solid var(--color-lines); color:var(--color-ink); font-size:1rem; line-height:1.65; background:var(--color-paper); padding:14px 18px; border-radius:6px;">
+            CivicFix operates as an independent community civic tracking and transparency platform. Reports filed by residents are published on an open public record to coordinate neighborhood awareness and verify municipal repair progress with photographic evidence.
+          </div>
+        </details>
+
+        <!-- Q5 -->
+        <details class="card faq-item p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); cursor:pointer;" open>
+          <summary class="font-heading" style="font-size:1.2rem; font-weight:700; color:var(--color-ink); list-style:none; display:flex; justify-content:space-between; align-items:center; outline:none;">
+            <span>5. What kinds of photos are allowed and recommended?</span>
+            <span class="faq-toggle-icon mono" style="font-size:1.3rem; font-weight:800; color:var(--color-ink);">&#8722;</span>
+          </summary>
+          <div class="faq-answer mt-3 pt-3" style="border-top:1.5px solid var(--color-lines); color:var(--color-ink); font-size:1rem; line-height:1.65; background:var(--color-paper); padding:14px 18px; border-radius:6px;">
+            Photos must depict the physical civic hazard (e.g. pothole depth, water pooling, unlit pole, open manhole). Please avoid photographing identifiable human faces, vehicle registration plates, or private property interiors. Supported formats are JPG and PNG up to 5 MB; images are automatically compressed in your browser before upload.
+          </div>
+        </details>
+
+        <!-- Q6 -->
+        <details class="card faq-item p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); cursor:pointer;" open>
+          <summary class="font-heading" style="font-size:1.2rem; font-weight:700; color:var(--color-ink); list-style:none; display:flex; justify-content:space-between; align-items:center; outline:none;">
+            <span>6. How long does a fix typically take?</span>
+            <span class="faq-toggle-icon mono" style="font-size:1.3rem; font-weight:800; color:var(--color-ink);">&#8722;</span>
+          </summary>
+          <div class="faq-answer mt-3 pt-3" style="border-top:1.5px solid var(--color-lines); color:var(--color-ink); font-size:1rem; line-height:1.65; background:var(--color-paper); padding:14px 18px; border-radius:6px;">
+            Average resolution time is approximately 3 to 4 days, depending on severity and neighborhood maintenance schedules. You can inspect the live average on our <a href="/stats.html" style="font-weight:700; color:var(--color-ink);">Public Scoreboard</a>.
+          </div>
+        </details>
+
+        <!-- Q7 -->
+        <details class="card faq-item p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); cursor:pointer;" open>
+          <summary class="font-heading" style="font-size:1.2rem; font-weight:700; color:var(--color-ink); list-style:none; display:flex; justify-content:space-between; align-items:center; outline:none;">
+            <span>7. How does the upvoting and priority ranking work?</span>
+            <span class="faq-toggle-icon mono" style="font-size:1.3rem; font-weight:800; color:var(--color-ink);">&#8722;</span>
+          </summary>
+          <div class="faq-answer mt-3 pt-3" style="border-top:1.5px solid var(--color-lines); color:var(--color-ink); font-size:1rem; line-height:1.65; background:var(--color-paper); padding:14px 18px; border-radius:6px;">
+            Every registered user can cast one upvote per report (clicking again removes the vote). Our hand-written Max-Heap calculates priority as: <code>(Upvotes × 2) + Days Open</code>. High-vote issues jump to the top of "Needs attention" lists, ensuring acute hazards get prioritized.
+          </div>
+        </details>
+
+        <!-- Q8 -->
+        <details class="card faq-item p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); cursor:pointer;" open>
+          <summary class="font-heading" style="font-size:1.2rem; font-weight:700; color:var(--color-ink); list-style:none; display:flex; justify-content:space-between; align-items:center; outline:none;">
+            <span>8. What does the "Overdue" status badge mean?</span>
+            <span class="faq-toggle-icon mono" style="font-size:1.3rem; font-weight:800; color:var(--color-ink);">&#8722;</span>
+          </summary>
+          <div class="faq-answer mt-3 pt-3" style="border-top:1.5px solid var(--color-lines); color:var(--color-ink); font-size:1rem; line-height:1.65; background:var(--color-paper); padding:14px 18px; border-radius:6px;">
+            If an issue remains in "Reported" or "In Progress" status for longer than 7 days (defined in <code>config.json</code>), CivicFix automatically stamps it as Overdue with a high-contrast dark red badge. Overdue issues are highlighted on the Admin dashboard to prevent citizen requests from being lost in the backlog.
+          </div>
+        </details>
+
+        <!-- Q9 -->
+        <details class="card faq-item p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); cursor:pointer;" open>
+          <summary class="font-heading" style="font-size:1.2rem; font-weight:700; color:var(--color-ink); list-style:none; display:flex; justify-content:space-between; align-items:center; outline:none;">
+            <span>9. Why was my report deleted or flagged as spam?</span>
+            <span class="faq-toggle-icon mono" style="font-size:1.3rem; font-weight:800; color:var(--color-ink);">&#8722;</span>
+          </summary>
+          <div class="faq-answer mt-3 pt-3" style="border-top:1.5px solid var(--color-lines); color:var(--color-ink); font-size:1rem; line-height:1.65; background:var(--color-paper); padding:14px 18px; border-radius:6px;">
+            Residents can flag reports that contain offensive imagery, test gibberish, commercial advertisements, or non-civic content. Administrators review flagged items in a moderation queue. When deleted by an administrator, the issue is completely removed from the SQLite database, Quadtree spatial index, Trie search suggestions, and local disk.
+          </div>
+        </details>
+
+        <!-- Q10 -->
+        <details class="card faq-item p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat-sm); cursor:pointer;" open>
+          <summary class="font-heading" style="font-size:1.2rem; font-weight:700; color:var(--color-ink); list-style:none; display:flex; justify-content:space-between; align-items:center; outline:none;">
+            <span>10. How do I get notified when the status of my report changes?</span>
+            <span class="faq-toggle-icon mono" style="font-size:1.3rem; font-weight:800; color:var(--color-ink);">&#8722;</span>
+          </summary>
+          <div class="faq-answer mt-3 pt-3" style="border-top:1.5px solid var(--color-lines); color:var(--color-ink); font-size:1rem; line-height:1.65; background:var(--color-paper); padding:14px 18px; border-radius:6px;">
+            Whenever an administrator updates a report status (e.g. from Reported to In Progress, or Fixed), a notification event is pushed into our hand-written FIFO Queue. Both the original reporter and everyone who upvoted receive an in-app notification in their header notification bell.
+          </div>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- Still have questions? -->
+    <section class="card p-6 text-center" style="border:var(--border-subtle); background:var(--color-card);">
+      <h2 class="font-heading" style="font-size:1.4rem; margin-top:0; margin-bottom:8px;">Have another question or suggestion?</h2>
+      <p class="text-muted" style="margin-bottom:16px; font-size:0.95rem;">
+        Reach out to our leadership team directly at <a href="mailto:ahsanarshiyan2@gmail.com" style="color:var(--color-ink);font-weight:700;">ahsanarshiyan2@gmail.com</a> and <a href="mailto:amanjotkaur.87270@gmail.com" style="color:var(--color-ink);font-weight:700;">amanjotkaur.87270@gmail.com</a>.
+      </p>
+      <a href="/contact.html" class="btn btn-secondary">
+        Contact the Team
+      </a>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/layout.js"></script>
+  <script>
+    // Synchronize toggle icon and open class indicator for details elements
+    document.querySelectorAll('details').forEach(el => {
+      const icon = el.querySelector('.faq-toggle-icon');
+      if (el.open) {
+        el.classList.add('open');
+        if (icon) icon.textContent = '−';
+      }
+      el.addEventListener('toggle', () => {
+        if (el.open) {
+          el.classList.add('open');
+          if (icon) icon.textContent = '−';
+        } else {
+          el.classList.remove('open');
+          if (icon) icon.textContent = '+';
+        }
+      });
+    });
+
+    document.getElementById('faq-expand-all')?.addEventListener('click', () => {
+      document.querySelectorAll('details.faq-item').forEach(el => {
+        el.open = true;
+        el.classList.add('open');
+        const icon = el.querySelector('.faq-toggle-icon');
+        if (icon) icon.textContent = '−';
+      });
+    });
+
+    document.getElementById('faq-collapse-all')?.addEventListener('click', () => {
+      document.querySelectorAll('details.faq-item').forEach(el => {
+        el.open = false;
+        el.classList.remove('open');
+        const icon = el.querySelector('.faq-toggle-icon');
+        if (icon) icon.textContent = '+';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Issue Report &bull; CivicFix</title>
+  <meta name="description" content="Track problem status, view before and after photos, community upvotes, and municipal maintenance updates.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- CivicFix CSS System -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="issue-page">
+  <!-- Shared Header injected by js/layout.js -->
+  <header id="site-header"></header>
+
+  <main class="issue-main container">
+    <!-- Breadcrumb & Back Link -->
+    <nav class="issue-breadcrumb" aria-label="Breadcrumb navigation">
+      <a href="/explore.html" class="back-link">
+        <svg class="icon icon-sm"><use href="/img/icons.svg#icon-arrow-left"></use></svg>
+        Back to all issues
+      </a>
+      <span class="crumb-separator">/</span>
+      <span class="mono crumb-ticket" id="crumb-ticket">CF-....</span>
+    </nav>
+
+    <!-- Loading Skeleton View -->
+    <div id="issue-loading" class="issue-loading-skeleton">
+      <div class="skeleton-banner"></div>
+      <div class="skeleton-details">
+        <div class="skeleton-line line-title"></div>
+        <div class="skeleton-line line-desc"></div>
+        <div class="skeleton-line line-short"></div>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div id="issue-error" class="issue-error-card" style="display:none;">
+      <h3>Report not found</h3>
+      <p>We could not locate this report in the registry. It may have been removed or the ticket link is incorrect.</p>
+      <a href="/explore.html" class="btn btn-primary">Browse public issues</a>
+    </div>
+
+    <!-- Loaded Issue Content -->
+    <article id="issue-content" class="issue-content-layout" style="display:none;">
+      <!-- LEFT COLUMN: Main Visuals & Story -->
+      <div class="issue-main-col">
+        <!-- Photo Hero Card with Stamped Badge or Before/After Comparison -->
+        <div class="card issue-photo-hero-card">
+          <!-- Normal Single Photo Display (when not fixed or no after photo) -->
+          <div id="single-photo-wrap" class="issue-photo-wrapper">
+            <img id="issue-hero-img" src="/seed/pothole_1_before.svg" alt="Reported problem photo" class="issue-hero-img">
+            <div class="hero-stamps-overlay">
+              <span id="issue-stamp" class="stamp stamp-reported">REPORTED</span>
+              <span id="issue-overdue-badge" class="stamp stamp-overdue" style="display:none;">⚠️ OVERDUE (&gt;7 DAYS)</span>
+            </div>
+          </div>
+
+          <!-- Before / After Photo Comparison Slider (displayed when issue is Fixed) -->
+          <div id="fixed-slider-wrap" class="fixed-slider-wrapper" style="display:none;">
+            <div class="comparison-slider" id="issue-compare-slider">
+              <img id="slider-img-after" src="/seed/pothole_1_after.svg" alt="Fixed repaired result" class="img-after">
+              <div class="img-before-wrapper" id="issue-before-wrapper" style="width: 50%;">
+                <img id="slider-img-before" src="/seed/pothole_1_before.svg" alt="Original reported condition" class="img-before">
+              </div>
+              <span class="slider-badge badge-before">BEFORE REPORT</span>
+              <span class="slider-badge badge-after">AFTER REPAIR</span>
+              <div class="slider-handle" id="issue-slider-handle" style="left: 50%;"></div>
+              <input type="range" id="issue-compare-range" min="0" max="100" value="50" aria-label="Compare before and after photo slider">
+            </div>
+            <div class="slider-hint">
+              <small class="mono">Drag slider sideways to compare before &amp; after resolution</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issue Title, Description & Metadata Card -->
+        <div class="card issue-details-card">
+          <div class="issue-header-meta">
+            <div class="category-meta-badge">
+              <svg class="icon icon-sm" id="category-icon"><use href="/img/icons.svg#icon-alert"></use></svg>
+              <span id="category-name">Roads &amp; Potholes</span>
+            </div>
+            <span class="time-ago-meta" id="time-ago-readout">Reported 3 days ago</span>
+          </div>
+
+          <h1 class="issue-title" id="issue-title">Pothole on Main Street</h1>
+          
+          <p class="issue-description" id="issue-description">
+            Detailed description of the issue...
+          </p>
+
+          <div class="issue-reporter-row">
+            <span class="reporter-avatar-badge" id="reporter-initial">A</span>
+            <div class="reporter-info">
+              <span class="reporter-label">Reported by citizen</span>
+              <strong class="reporter-name" id="reporter-name">Local Resident</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Official Status Timeline with fade-in animation -->
+        <section class="card status-timeline-card" aria-label="Official repair timeline">
+          <h2 class="timeline-heading">
+            <svg class="icon"><use href="/img/icons.svg#icon-time"></use></svg>
+            Status History &amp; Official Notes
+          </h2>
+          <div class="timeline-steps" id="timeline-steps">
+            <!-- Timeline steps dynamically rendered with staggered fade-in -->
+          </div>
+        </section>
+
+        <!-- Comments & Citizen Community Section -->
+        <section class="card comments-card" aria-label="Citizen comments">
+          <div class="comments-header">
+            <h3>Community Comments (<span id="comments-count">0</span>)</h3>
+            <small class="comments-hint">Share helpful local updates or verify whether workers have arrived.</small>
+          </div>
+
+          <!-- Comments List -->
+          <div class="comments-list" id="comments-list">
+            <!-- Comments populated dynamically -->
+          </div>
+
+          <!-- Add Comment Form -->
+          <form id="comment-form" class="comment-form">
+            <label for="comment-input" class="comment-form-label">Add your update</label>
+            <textarea id="comment-input" class="form-control comment-textarea" rows="3" 
+                      placeholder="e.g. Work crew was seen measuring the road this morning..." 
+                      maxlength="500" required></textarea>
+            <div class="comment-form-footer">
+              <span class="mono char-counter" id="char-counter">0 / 500</span>
+              <button type="submit" id="submit-comment-btn" class="btn btn-primary btn-sm">
+                Post comment
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Actions, Map Snippet & Share Sidebar -->
+      <aside class="issue-sidebar-col">
+        <!-- Action Card: Upvote, Ticket & Share -->
+        <div class="card issue-action-sidebar-card">
+          <div class="ticket-receipt-box">
+            <span class="receipt-label">TICKET NUMBER</span>
+            <div class="receipt-number mono" id="sidebar-ticket">CF-0000</div>
+          </div>
+
+          <!-- Upvote Button with Pop Animation -->
+          <div class="upvote-action-box">
+            <button type="button" id="issue-upvote-btn" class="btn btn-primary btn-lg upvote-action-btn">
+              <svg class="upvote-arrow-lg" viewBox="0 0 24 24"><path d="M12 4l-8 8h6v8h4v-8h6z" fill="currentColor"/></svg>
+              <span>Upvote this problem</span>
+              <span class="upvote-badge-count" id="sidebar-upvote-count">0</span>
+            </button>
+            <p class="upvote-explainer">
+              Upvotes raise this issue's priority score on the public scoreboard.
+            </p>
+          </div>
+
+          <!-- Social Share & Flag Actions -->
+          <div class="sidebar-secondary-actions">
+            <button type="button" id="share-link-btn" class="btn btn-secondary btn-sm sidebar-full-btn">
+              <svg class="icon icon-sm"><use href="/img/icons.svg#icon-share"></use></svg>
+              Share report link
+            </button>
+            <button type="button" id="flag-spam-btn" class="btn btn-outline btn-sm sidebar-full-btn flag-btn" title="Flag inappropriate or spam content">
+              <svg class="icon icon-sm"><use href="/img/icons.svg#icon-flag"></use></svg>
+              Flag as spam
+            </button>
+          </div>
+        </div>
+
+        <!-- Location & Map Snippet Card -->
+        <div class="card issue-location-card">
+          <h3 class="location-heading">
+            <svg class="icon icon-sm"><use href="/img/icons.svg#icon-pin"></use></svg>
+            Location
+          </h3>
+          <div class="address-text-box">
+            <strong id="sidebar-area-name">Area Name</strong>
+            <div class="sub-address" id="sidebar-address-text">Full address text...</div>
+          </div>
+          <!-- Leaflet Mini Map Preview -->
+          <div id="issue-mini-map" class="issue-mini-map"></div>
+        </div>
+
+        <!-- Direct Contact Card -->
+        <div class="card p-4" style="border:var(--border-subtle); background:var(--color-card);">
+          <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:6px; color:var(--color-ink);">Have Questions on This Report?</h4>
+          <p style="font-size:0.85rem; line-height:1.45; color:var(--color-muted); margin-bottom:10px;">
+            Reach out to our project leads directly via email:
+          </p>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:0.85rem;">
+            <a href="mailto:ahsanarshiyan2@gmail.com" style="color:var(--color-ink); font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+              <span style="color:var(--status-fixed);">✉</span> ahsanarshiyan2@gmail.com
+            </a>
+            <a href="mailto:amanjotkaur.87270@gmail.com" style="color:var(--color-ink); font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+              <span style="color:var(--status-fixed);">✉</span> amanjotkaur.87270@gmail.com
+            </a>
+          </div>
+        </div>
+      </aside>
+    </article>
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- CivicFix Shared & Issue Detail Logic -->
+  <script src="/js/layout.js"></script>
+  <script src="/js/issue.js"></script>
+</body>
+</html>

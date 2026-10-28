@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Ahsan Arshiyan",
+    "role": "Project Lead & Core ADS Engineer",
+    "email": "ahsanarshiyan2@gmail.com",
+    "bio": "Engineered the C++17 core backend, hand-written 2D Quadtree spatial partitioner, BFS Prefix Trie search, Max-Heap priority engine, and full-screen responsive interface.",
+    "focus": "Backend Architecture & ADS Algorithms",
+    "avatar": "AA"
+  },
+  {
+    "id": 2,
+    "name": "Amanjot Kaur",
+    "role": "Project Lead & Systems Architect",
+    "email": "amanjotkaur.87270@gmail.com",
+    "bio": "Architected the 3-step reporting wizard, client-side canvas compression, spatial duplicate detection algorithms, notification dispatch, and community tracking dashboard.",
+    "focus": "Systems Architecture & UX Flow",
+    "avatar": "AK"
+  },
+  {
+    "id": 3,
+    "name": "Rohan Verma",
+    "role": "Module 3 Lead: Spatial Indexing & Search Core",
+    "email": "ahsanarshiyan2@gmail.com",
+    "bio": "Co-engineered the 2D Quadtree spatial partitioner (35.4x speedup over brute-force), BFS prefix Trie autocomplete, and stable Merge Sort.",
+    "focus": "Advanced Data Structures & Algorithms",
+    "avatar": "RV"
+  },
+  {
+    "id": 4,
+    "name": "Priya Nair",
+    "role": "Module 4 Lead: Authority Dashboard & Analytics",
+    "email": "amanjotkaur.87270@gmail.com",
+    "bio": "Built the triage moderation console, the Max-Heap priority engine, asynchronous FIFO notification queue worker, and the public scoreboard.",
+    "focus": "Operations & Public Accountability",
+    "avatar": "PN"
+  }
+]

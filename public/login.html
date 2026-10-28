@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &bull; CivicFix</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=JetBrains+Mono:wght@500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="auth-page-wrapper">
+    <div class="auth-card">
+      <div class="auth-header">
+        <span class="stamp stamp-in-progress" style="margin-bottom:12px;">MUNICIPAL ACCESS</span>
+        <h1>Sign in to CivicFix</h1>
+        <p style="font-size:0.95rem;margin-bottom:16px;">
+          Track your neighborhood reports, upvote local fixes, or manage tickets as an administrator.
+        </p>
+
+        <!-- Quick Demo Credentials Box -->
+        <div style="background:var(--color-paper);border:1px solid var(--color-lines);border-radius:4px;padding:10px 14px;font-size:12px;margin-bottom:16px;line-height:1.5;">
+          <div style="font-weight:700;color:var(--color-ink);margin-bottom:4px;font-family:var(--font-mono);">
+            QUICK DEMO ACCOUNTS:
+          </div>
+          <div>&bull; Admin: <code class="mono">admin@civicfix.local</code> / <code class="mono">Admin@123</code></div>
+          <div>&bull; Citizen: <code class="mono">rohit.sharma@example.com</code> / <code class="mono">Password123!</code></div>
+        </div>
+      </div>
+
+      <div id="auth-error" class="auth-error-banner" role="alert"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-control" placeholder="e.g. name@example.com" required autocomplete="email">
+        </div>
+
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <div class="password-toggle-wrapper">
+            <input type="password" id="password" class="form-control" placeholder="Enter your password" required autocomplete="current-password">
+            <button type="button" class="password-toggle-btn" aria-label="Toggle password visibility">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;">
+          Sign In
+        </button>
+      </form>
+
+      <div class="auth-footer-links">
+        Don't have an account yet? <a href="/register.html" style="font-weight:700;color:var(--status-in-progress);">Register as a citizen &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

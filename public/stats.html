@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public Scoreboard – CivicFix</title>
+  <meta name="description" content="Public scoreboard and municipal resolution performance metrics for reported civic problems across local neighborhoods.">
+  <meta property="og:title" content="Public Scoreboard – CivicFix">
+  <meta property="og:description" content="Track local fix rates, average repair times, and neighborhood scoreboards with live city data.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-paper">
+  <div id="site-header"></div>
+
+  <main class="container py-8">
+    <!-- Hero / Headline -->
+    <header class="scoreboard-hero mb-8 text-center" style="max-width:800px; margin-left:auto; margin-right:auto;">
+      <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <span class="chip chip-outline chip-sm mono" style="font-size:11px; font-weight:700;">TRANSPARENT ACCOUNTABILITY</span>
+        <span class="text-muted" style="font-size:13px;">Live Municipal Data</span>
+      </div>
+      <h1 class="font-heading" style="font-size:2.8rem; margin:0 0 12px 0; letter-spacing:-0.03em;">
+        Public <span style="border-bottom:4px solid var(--color-accent);">Scoreboard</span>
+      </h1>
+      <p class="text-muted" style="font-size:1.15rem; line-height:1.5; margin:0 auto;">
+        Real numbers on how quickly reported street hazards, leaks, and waste issues get resolved across our neighborhoods.
+      </p>
+    </header>
+
+    <!-- Key Performance Metrics Strip -->
+    <section class="admin-metrics-grid mb-8" aria-label="City-wide Performance Totals">
+      <div class="card p-5 metric-card" style="border:var(--border-ink); box-shadow:var(--shadow-flat);">
+        <div class="text-muted font-bold" style="font-size:0.85rem; text-transform:uppercase; margin-bottom:6px;">Total Issues Reported</div>
+        <div class="mono" id="stat-total-reported" style="font-size:2.6rem; font-weight:800; color:var(--color-ink);">--</div>
+        <div class="text-muted mt-2" style="font-size:0.85rem;">Documented by citizens across Delhi NCR</div>
+      </div>
+
+      <div class="card p-5 metric-card" style="border:var(--border-ink); box-shadow:var(--shadow-flat);">
+        <div class="text-muted font-bold" style="font-size:0.85rem; text-transform:uppercase; margin-bottom:6px;">Fix Rate</div>
+        <div class="mono" id="stat-fix-rate" style="font-size:2.6rem; font-weight:800; color:var(--status-fixed);">--%</div>
+        <div class="text-muted mt-2" style="font-size:0.85rem;">
+          <strong id="stat-total-fixed">--</strong> issues verified fixed with after-photos
+        </div>
+      </div>
+
+      <div class="card p-5 metric-card" style="border:var(--border-ink); box-shadow:var(--shadow-flat);">
+        <div class="text-muted font-bold" style="font-size:0.85rem; text-transform:uppercase; margin-bottom:6px;">Average Repair Time</div>
+        <div class="mono" id="stat-avg-days" style="font-size:2.6rem; font-weight:800; color:var(--status-in-progress);">--</div>
+        <div class="text-muted mt-2" style="font-size:0.85rem;">Days from citizen report to completed fix</div>
+      </div>
+
+      <div class="card p-5 metric-card" style="border:var(--border-ink); box-shadow:var(--shadow-flat);">
+        <div class="text-muted font-bold" style="font-size:0.85rem; text-transform:uppercase; margin-bottom:6px;">Active In Progress</div>
+        <div class="mono" id="stat-total-progress" style="font-size:2.6rem; font-weight:800; color:var(--status-in-progress);">--</div>
+        <div class="text-muted mt-2" style="font-size:0.85rem;">Maintenance crews currently assigned</div>
+      </div>
+
+      <div class="card p-5 metric-card" style="border:2px solid var(--status-overdue); background:var(--status-overdue-bg); box-shadow:var(--shadow-flat);">
+        <div class="font-bold" style="font-size:0.85rem; text-transform:uppercase; color:var(--status-overdue); margin-bottom:6px;">Overdue Backlog</div>
+        <div class="mono" id="stat-total-overdue" style="font-size:2.6rem; font-weight:800; color:var(--status-overdue);">--</div>
+        <div style="font-size:0.85rem; color:var(--status-overdue); font-weight:600;" class="mt-2">
+          Unresolved > <span id="stat-overdue-days">7</span> days threshold
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts-grid mb-8" aria-label="Visual Statistics Charts" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(360px, 1fr)); gap:24px;">
+      <!-- Chart 1: Categories Breakdown -->
+      <div class="card p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 class="font-heading" style="font-size:1.25rem; margin:0;">Issues by Problem Category</h2>
+          <span class="chip chip-sm chip-outline mono">Total Volume</span>
+        </div>
+        <div class="chart-wrapper" style="position:relative; height:280px; width:100%;">
+          <canvas id="chart-categories" role="img" aria-label="Bar chart showing civic issues breakdown by category"></canvas>
+        </div>
+        <p class="chart-plain-caption mt-3" id="caption-categories">
+          Roads, Footpaths and Waste Management account for the largest share of citizen reports across the city.
+        </p>
+        <!-- Accessible text alternative for screen readers -->
+        <div class="sr-only" id="sr-table-categories"></div>
+      </div>
+
+      <!-- Chart 2: Weekly Resolution Activity -->
+      <div class="card p-5" style="border:var(--border-ink); box-shadow:var(--shadow-flat);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <h2 class="font-heading" style="font-size:1.25rem; margin:0;">Weekly Activity: Reported vs Fixed</h2>
+          <span class="chip chip-sm chip-outline mono">Weekly Trends</span>
+        </div>
+        <div class="chart-wrapper" style="position:relative; height:280px; width:100%;">
+          <canvas id="chart-weekly" role="img" aria-label="Line chart comparing weekly issues reported versus fixed"></canvas>
+        </div>
+        <p class="chart-plain-caption mt-3" id="caption-weekly">
+          Weekly fixes show positive momentum as field maintenance units respond to prioritized citizen upvotes.
+        </p>
+        <!-- Accessible text alternative for screen readers -->
+        <div class="sr-only" id="sr-table-weekly"></div>
+      </div>
+    </section>
+
+    <!-- Area Scoreboard Table -->
+    <section class="area-scoreboard-section mb-8" aria-label="Neighborhood Area Scoreboard">
+      <div class="card p-6" style="border:var(--border-thick); box-shadow:var(--shadow-flat);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+          <div>
+            <h2 class="font-heading" style="font-size:1.5rem; margin:0 0 4px 0;">Area-wise Performance Scoreboard</h2>
+            <p class="text-muted" style="margin:0; font-size:0.95rem;">
+              Ranking neighborhoods and municipal wards by resolution rate and average repair speed.
+            </p>
+          </div>
+          <span class="chip chip-sm chip-primary mono font-bold">Updated Live</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="admin-table" id="scoreboard-table">
+            <thead>
+              <tr>
+                <th style="width:60px; text-align:center;">Rank</th>
+                <th>Neighborhood / Area</th>
+                <th style="width:110px; text-align:center;">Reported</th>
+                <th style="width:110px; text-align:center;">Fixed</th>
+                <th style="width:200px;">Resolution Progress</th>
+                <th style="width:130px; text-align:right;">Avg Fix Time</th>
+              </tr>
+            </thead>
+            <tbody id="scoreboard-table-body">
+              <tr>
+                <td colspan="6" style="text-align:center; padding:32px;" class="text-muted">Loading neighborhood scoreboard...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 p-4" style="background:var(--color-paper); border:var(--border-subtle); border-radius:4px; font-size:0.9rem; line-height:1.5;">
+          <strong>💡 How this ranking works:</strong>
+          Areas with higher resolution percentages and faster turnarounds rank highest. Citizen upvotes help municipal crews identify which pending repairs need immediate attention.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/js/layout.js"></script>
+  <script src="/js/stats.js"></script>
+</body>
+</html>

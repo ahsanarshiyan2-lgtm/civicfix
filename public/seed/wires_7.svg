@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <!-- Subtle Paper Background Texture -->
+  <rect width="100%" height="100%" fill="#FBF8F3"/>
+  <rect x="15" y="15" width="770" height="470" fill="#FFFFFF" stroke="#1D2327" stroke-width="1.5" rx="4"/>
+  
+  <!-- Header Bar -->
+  <rect x="15" y="15" width="770" height="70" fill="#F4EFE6" stroke="#1D2327" stroke-width="1.5"/>
+  <text x="35" y="55" font-family="'Bricolage Grotesque', sans-serif" font-size="22" font-weight="700" fill="#1D2327">Exposed Live Wiring Joint Box</text>
+  
+  <!-- Rubber Stamp Badge -->
+  <g transform="translate(620, 28) rotate(-2)">
+    <rect x="0" y="0" width="135" height="34" fill="none" stroke="#2E6FA7" stroke-width="2.5" rx="2"/>
+    <text x="67" y="24" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="800" fill="#2E6FA7" text-anchor="middle" letter-spacing="1">IN PROGRESS</text>
+  </g>
+  
+  <!-- Artwork Container -->
+  
+            <rect x="40" y="120" width="720" height="340" fill="#E3DDD3" rx="6"/>
+            <!-- Utility Concrete Pole -->
+            <rect x="360" y="120" width="80" height="340" fill="#9E9E9E"/>
+            <!-- Open Junction Enclosure -->
+            <rect x="340" y="220" width="120" height="120" fill="#424242" rx="4"/>
+            <!-- Exposed colorful dangling wires -->
+            <path d="M 370 300 Q 340 370 380 410" stroke="#E53935" stroke-width="6" fill="none"/>
+            <path d="M 390 300 Q 420 380 390 420" stroke="#1E88E5" stroke-width="6" fill="none"/>
+            <path d="M 410 300 Q 450 360 430 400" stroke="#FDD835" stroke-width="6" fill="none"/>
+            <polygon points="400,240 415,265 385,265" fill="#FFC93C"/>
+            <text x="400" y="285" font-family="monospace" font-size="14" font-weight="bold" fill="#FFC93C" text-anchor="middle">240V</text>
+        
+  
+  <!-- Footer Caption -->
+  <rect x="15" y="445" width="770" height="40" fill="#FBF8F3" stroke="#E4DED3" stroke-width="1"/>
+  <text x="35" y="470" font-family="'Public Sans', sans-serif" font-size="13" fill="#5B6469">Dangling open utility junction box at chest height on pole</text>
+  <text x="765" y="470" font-family="'JetBrains Mono', monospace" font-size="12" fill="#88929A" text-anchor="end">CivicFix Photo Record</text>
+</svg>

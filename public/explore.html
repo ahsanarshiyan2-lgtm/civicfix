@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Civic Issues &bull; CivicFix Map &amp; List</title>
+  <meta name="description" content="Browse public civic reports across your city on an interactive map and list. Filter by status, category, and priority.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- Google Fonts with fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet & MarkerCluster CDNs -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+
+  <!-- CivicFix CSS System -->
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="explore-page">
+  <!-- Shared Header injected by js/layout.js -->
+  <header id="site-header"></header>
+
+  <main class="explore-main">
+    <!-- TOP TOOLBAR: Search, Filters & Mobile Tab Switcher -->
+    <section class="explore-toolbar" aria-label="Search and filter controls">
+      <div class="container-fluid toolbar-inner">
+        <!-- Search bar with live Trie autocomplete -->
+        <div class="search-box-wrapper">
+          <div class="search-input-group">
+            <svg class="search-icon" aria-hidden="true"><use href="/img/icons.svg#icon-search"></use></svg>
+            <input type="search" id="explore-search" class="form-control explore-search-input" 
+                   placeholder="Search by title, ticket (CF-xxxx), category, or area..." 
+                   autocomplete="off" aria-label="Search civic issues">
+            <button type="button" id="clear-search-btn" class="clear-search-btn" aria-label="Clear search text" style="display:none;">&times;</button>
+          </div>
+          <!-- Trie Autocomplete Suggestions Popover -->
+          <div id="trie-suggestions" class="trie-suggestions-dropdown" style="display:none;" role="listbox" aria-label="Search suggestions"></div>
+        </div>
+
+        <!-- Filter Controls Row -->
+        <div class="filter-controls-row">
+          <!-- Status Chips -->
+          <div class="status-chips-group" role="radiogroup" aria-label="Filter by issue status">
+            <button type="button" class="chip active" data-status="all">All</button>
+            <button type="button" class="chip" data-status="reported">Reported</button>
+            <button type="button" class="chip" data-status="in_progress">In Progress</button>
+            <button type="button" class="chip" data-status="fixed">Fixed</button>
+          </div>
+
+          <div class="filter-dropdowns">
+            <!-- Category Dropdown -->
+            <select id="category-filter" class="form-control select-category" aria-label="Filter by problem category">
+              <option value="0">All Categories</option>
+            </select>
+
+            <!-- Sort By Dropdown (Merge Sort) -->
+            <select id="sort-filter" class="form-control select-sort" aria-label="Sort issues list">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="most_upvoted">Most upvoted</option>
+              <option value="priority">Highest priority</option>
+            </select>
+
+            <!-- Overdue Checkbox Filter -->
+            <label class="overdue-checkbox-label" title="Issues pending resolution for more than 7 days">
+              <input type="checkbox" id="overdue-filter">
+              <span class="overdue-custom-box"></span>
+              <span class="overdue-text">⚠️ Overdue only</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Mobile View Toggle (Tab Switcher for small screens) -->
+        <div class="mobile-view-tabs" role="tablist" aria-label="Mobile view switcher">
+          <button type="button" id="tab-list-btn" class="view-tab active" role="tab" aria-selected="true">
+            <svg class="icon icon-sm"><use href="/img/icons.svg#icon-list"></use></svg>
+            List View
+          </button>
+          <button type="button" id="tab-map-btn" class="view-tab" role="tab" aria-selected="false">
+            <svg class="icon icon-sm"><use href="/img/icons.svg#icon-map"></use></svg>
+            Map View
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPLIT VIEW CONTENT (MAP + LIST) -->
+    <div class="explore-split-container">
+      <!-- LEFT / TOP: Interactive Map Viewport -->
+      <section class="explore-map-pane" id="explore-map-pane" aria-label="Interactive map of civic issues">
+        <div id="explore-map" class="explore-map"></div>
+        <div class="map-overlay-tools">
+          <button type="button" id="map-locate-me-btn" class="btn btn-sm btn-secondary map-action-btn" title="Center map to my current location">
+            <svg class="icon icon-sm"><use href="/img/icons.svg#icon-location"></use></svg>
+            My Location
+          </button>
+          <button type="button" id="map-reset-bounds-btn" class="btn btn-sm btn-secondary map-action-btn" title="Reset map to full city view">
+            <svg class="icon icon-sm"><use href="/img/icons.svg#icon-compass"></use></svg>
+            Reset View
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT / BOTTOM: Issues List with Skeletons & Empty State -->
+      <section class="explore-list-pane" id="explore-list-pane" aria-label="List of issues">
+        <div class="list-header-bar">
+          <span class="mono count-readout" id="issues-count-readout">Loading issues...</span>
+          <button type="button" id="reset-all-filters-btn" class="btn-text-action" style="display:none;">Clear all filters</button>
+        </div>
+
+        <!-- Issues Cards Container -->
+        <div id="issues-cards-container" class="issues-cards-container">
+          <!-- Skeletons populated via JS before load -->
+        </div>
+
+        <!-- Friendly Empty State (hidden by default) -->
+        <div id="empty-state" class="empty-state" style="display:none;">
+          <div class="empty-icon-circle">
+            <svg class="empty-icon"><use href="/img/icons.svg#icon-search"></use></svg>
+          </div>
+          <h3>No issues found matching your filters</h3>
+          <p>We couldn't find any public reports matching your current search or filter combination.</p>
+          <button type="button" id="empty-clear-btn" class="btn btn-primary btn-sm">Clear All Filters</button>
+        </div>
+
+        <!-- Load More Container -->
+        <div class="load-more-container" id="load-more-container" style="display:none;">
+          <button type="button" id="load-more-btn" class="btn btn-secondary">
+            Load more issues
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Leaflet & MarkerCluster JS Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+  <!-- CivicFix Shared & Explore JS -->
+  <script src="/js/layout.js"></script>
+  <script src="/js/explore.js"></script>
+</body>
+</html>
