@@ -60,8 +60,8 @@ The system was engineered collaboratively by a 4-member student team, divided in
 |---|---|---|---|
 | **Module 1 & Lead** | **Ahsan Arshiyan**<br>`ahsanarshiyan2@gmail.com` | Core ADS Backend Architecture, Authentication, Spatial Indexing | `HashTable.hpp`, `Quadtree.hpp`, `Trie.hpp`, `register.html`, `login.html`, `notifications.html` |
 | **Module 2 & Lead** | **Amanjot Kaur**<br>`amanjotkaur.87270@gmail.com` | Systems Architecture, Reporting Wizard, Duplicate Detection | `report.html`, client-side canvas compression, `issue.html`, before/after photo slider, Nominatim geocoder |
-| **Module 3** | **Rohan Verma**<br>`ahsanarshiyan2@gmail.com` | Search Core, Sorting & Map Discovery | `MergeSort.hpp`, `explore.html`, Leaflet clustering, `index.html` |
-| **Module 4** | **Priya Nair**<br>`amanjotkaur.87270@gmail.com` | Operations Console, Priority Engine & Scoreboard | `MaxHeap.hpp`, `Queue.hpp`, `admin.html`, `stats.html` (Chart.js), `contact.html`, notification worker |
+| **Module 3** | **Arshiyan Ahsan**<br>`ahsanarshiyan2@gmail.com` | Search Core, Sorting & Map Discovery | `MergeSort.hpp`, `explore.html`, Leaflet clustering, `index.html` |
+| **Module 4** | **Amanjot Kaur**<br>`amanjotkaur.87270@gmail.com` | Operations Console, Priority Engine & Scoreboard | `MaxHeap.hpp`, `Queue.hpp`, `admin.html`, `stats.html` (Chart.js), `contact.html`, notification worker |
 
 ---
 
