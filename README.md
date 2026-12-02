@@ -177,3 +177,7 @@ python scripts\test_phase_f.py
 
 This university project is licensed under the **MIT License**.
 Third-party libraries (`cpp-httplib`, `nlohmann/json`, `sqlite3`, `picosha2`, `leaflet`, `chart.js`) are licensed under their respective open-source licenses (MIT, Public Domain, BSD).
+
+## Team Contributions
+
+Developed collaboratively by our project team.
